@@ -563,7 +563,6 @@ export function DiscountProductHero({ product }: Props) {
         currency?: string;
         keyId?: string;
         productName?: string;
-        description?: string;
         error?: { message?: string };
       };
 
@@ -584,8 +583,6 @@ export function DiscountProductHero({ product }: Props) {
         amount: data.amount,
         currency: data.currency ?? "INR",
         name: data.productName ?? product.brandName,
-        description:
-          data.description ?? "Complete payment to receive your leads database",
         order_id: data.orderId,
         // No email/phone prefill — Razorpay collects both on checkout.
         handler: (response) => {

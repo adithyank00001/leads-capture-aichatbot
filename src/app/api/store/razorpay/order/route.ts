@@ -148,7 +148,6 @@ export async function POST(request: Request) {
       currency: order.currency,
       keyId: getRazorpayKeyId(),
       productName: product.brandName,
-      description: "Complete payment to receive your leads database",
       ...(email ? { email } : {}),
     });
   } catch (error) {
