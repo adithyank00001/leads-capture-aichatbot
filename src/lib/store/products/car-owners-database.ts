@@ -73,17 +73,13 @@ export const carOwnersDatabase: StoreProductConfig = {
         "Direct Google Drive link unlocked immediately after payment",
     },
     {
-      title: "Safe & Secure: Razorpay Checkout",
-      description: "100% encrypted and safe payment processing via Razorpay",
+      title: "Safe & Secure: Cashfree Checkout",
+      description: "100% encrypted and safe payment processing via Cashfree",
     },
     {
       title: "Lifetime Access: No Watermark",
       description:
         "Organized Excel files with full lifetime access & no recurring fees",
-    },
-    {
-      title: "7-Days Money Back Guarantee",
-      description: "Full refund protection if you don't get immediate access",
     },
   ],
 
@@ -197,7 +193,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   ],
 
   howItWorks: [
-    "Secure Checkout: Choose your preferred payment method (UPI, Cards, NetBanking) and complete the ₹397 purchase securely via Razorpay.",
+    "Secure Checkout: Choose your preferred payment method (UPI, Cards, NetBanking) and complete the ₹397 purchase securely via Cashfree.",
     "Instant Delivery: Immediately upon payment, you get your secure Google Drive link on-screen and via confirmation email.",
     "Download & Launch: Download the organized Excel/CSV files, filter by your city/state, and start your calling, WhatsApp, or ad campaigns.",
   ],
@@ -206,7 +202,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     {
       question: "When will I receive the car owners database?",
       answer:
-        "Instantly. The moment your ₹397 Razorpay payment is completed, the download link appears on your screen and is automatically sent to your email.",
+        "Instantly. The moment your ₹397 Cashfree payment is completed, the download link appears on your screen and is automatically sent to your email.",
     },
     {
       question: "What format is the data provided in?",
@@ -228,7 +224,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   buyButtonLabel: "Download My Leads Now",
   secondaryButtonLabel: "Add to cart",
   buyUrl: "#buy",
-  footerNote: "Pay securely with Razorpay · Instant Google Drive link after payment",
+  footerNote: "Pay securely with Cashfree · Instant Google Drive link after payment",
   finalCta: {
     headline: "Take Action Now, Don't Regret Later.",
     body: "Next time the price will be higher — don't miss this opportunity.",

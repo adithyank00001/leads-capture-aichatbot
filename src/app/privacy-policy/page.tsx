@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPageShell title="Privacy Policy" updated="18/09/2026">
+    <LegalPageShell title="Privacy Policy" updated="December 2, 2026">
       <LegalP>
         This Privacy Policy constitutes the controlling disclosure regarding the
         manner in which growscaleX (&quot;Operator,&quot; &quot;we,&quot;
@@ -26,11 +26,11 @@ export default function PrivacyPolicyPage() {
         arising from your interaction with the digital products storefront
         operated at growscalex.com (including without limitation product listing
         pages, checkout initiation flows, payment-confirmation surfaces, and
-        ancillary support channels). By accessing the storefront or completing a
-        transaction for digitally delivered merchandise (including lead-database
-        packages and associated downloadable materials), you acknowledge that
-        you have read this instrument and consent to the processing described
-        herein to the maximum extent permitted under applicable law.
+        and ancillary support channels). By accessing the storefront or
+        completing a transaction for digitally delivered products and
+        downloadable digital goods, you acknowledge that you have read this
+        instrument and consent to the processing described herein to the maximum
+        extent permitted under applicable law.
       </LegalP>
 
       <LegalSection>
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
           infrastructure may transmit to us, identifiers such as name fragments,
           electronic mail addresses, telephonic numbers, billing locality
           metadata, order identifiers, payment-status enumerations, and such
-          other commercially reasonable fields as are returned by Razorpay or
+          other commercially reasonable fields as are returned by Cashfree or
           successor processors. Card primary account numbers and analogous
           sensitive payment instruments are processed by the payment provider
           and are not stored by the Operator as enduring cardholder data.
@@ -76,12 +76,12 @@ export default function PrivacyPolicyPage() {
         <LegalP>
           Where you elect to communicate via{" "}
           <a
-            href="mailto:growscalexx@gmail.com"
+            href="mailto:support@growscalex.com"
             className="font-medium text-[var(--landing-orange)] hover:underline"
           >
-            growscalexx@gmail.com
-          </a>{" "}
-          or the contact form, we process the contents of your message, reply
+            support@growscalex.com
+          </a>
+          , we process the contents of your message, reply
           address, and any attachments or identifiers you voluntarily include,
           solely for triage and response.
         </LegalP>
@@ -106,9 +106,9 @@ export default function PrivacyPolicyPage() {
         <LegalP>
           Without converting such disclosure into a sale of personal data for
           unrelated commercial exploitation, the Operator may transmit relevant
-          subsets of information to: (i) Razorpay or alternative payment
+          subsets of information to: (i) Cashfree or alternative payment
           facilitators for authorization, capture, settlement, and chargeback
-          workflows; (ii) hosting, database, and content-delivery providers
+          workflows; (ii) hosting, cloud-infrastructure, and content-delivery providers
           necessary to operate the storefront; (iii) electronic-mail
           transmission vendors used to deliver transactional notices or support
           replies; and (iv) professional advisers under confidentiality
@@ -134,16 +134,17 @@ export default function PrivacyPolicyPage() {
       </LegalSection>
 
       <LegalSection>
-        <LegalH2>6. Purchaser responsibilities regarding acquired datasets</LegalH2>
+        <LegalH2>6. Purchaser responsibilities regarding digital products</LegalH2>
         <LegalP>
-          Digital lead-database products deliver informational assets for the
-          purchaser&apos;s independent commercial use. The Operator does not,
-          by virtue of sale, assume the role of joint controller for any
-          subsequent outreach, enrichment, or further processing the purchaser
-          undertakes with acquired files. Compliance with telemarketing,
-          anti-spam, data-protection, and consent regimes applicable to the
-          purchaser&apos;s campaigns remains solely the purchaser&apos;s
-          obligation.
+          Digital products and downloadable goods purchased from the storefront
+          are supplied for the purchaser&apos;s independent business or personal
+          use. The Operator does not, by virtue of sale, assume responsibility
+          or act as a joint controller for how the purchaser subsequently
+          deploys, adapts, shares, or otherwise processes acquired digital
+          assets. Compliance with all laws, platform rules, data-protection
+          frameworks, intellectual-property requirements, and communication
+          regulations applicable to the purchaser&apos;s activities remains
+          solely the purchaser&apos;s obligation.
         </LegalP>
       </LegalSection>
 
@@ -154,12 +155,12 @@ export default function PrivacyPolicyPage() {
           rectification, or deletion of account-adjacent records we control by
           writing to{" "}
               <a
-                href="mailto:growscalexx@gmail.com"
+                href="mailto:support@growscalex.com"
                 className="font-medium text-[var(--landing-orange)] hover:underline"
               >
-                growscalexx@gmail.com
+                support@growscalex.com
               </a>
-          , or by submitting the form at{" "}
+          , or by visiting{" "}
           <a href="/contact" className="font-medium text-[var(--landing-orange)] hover:underline">
             /contact
           </a>

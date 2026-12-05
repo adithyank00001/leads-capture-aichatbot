@@ -8,6 +8,7 @@ const LEGAL_NAV = [
   { href: "/privacy-policy", label: "Privacy" },
   { href: "/terms-of-service", label: "Terms" },
   { href: "/refund-policy", label: "Refunds" },
+  { href: "/delivery-policy", label: "Delivery" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -56,14 +57,14 @@ export function LegalPageShell({
           <p className="text-[13px] text-[#8B9AAB]">
             Questions:{" "}
             <a
-              href="mailto:growscalexx@gmail.com"
+              href="mailto:support@growscalex.com"
               className="font-medium text-[var(--landing-orange)] hover:underline"
             >
-              growscalexx@gmail.com
+              support@growscalex.com
             </a>
             {" · "}
             <Link href="/contact" className="font-medium text-[var(--landing-orange)] hover:underline">
-              Contact form
+              Contact page
             </Link>
           </p>
           <p className="text-[13px] text-[#8B9AAB]">

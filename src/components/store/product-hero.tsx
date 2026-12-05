@@ -7,10 +7,10 @@ import {
   Lock,
   Minus,
   Plus,
-  ShieldCheck,
   ZoomIn,
 } from "lucide-react";
 
+import { CashfreeLogo } from "@/components/store/cashfree-logo";
 import { ProductImage } from "@/components/store/product-image";
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreBuyCtaButton } from "@/components/store/store-buy-cta-button";
@@ -25,7 +25,17 @@ import {
   prefetchRazorpayCheckout,
   type RazorpaySuccessResponse,
 } from "@/lib/store/load-razorpay";
-import { formatMoney, formatReviewCount } from "@/lib/store/product-format";
+import {
+  ENABLE_STORE_CHECKOUT,
+  SHOW_STORE_BONUSES,
+  SHOW_STORE_GST_INCLUDED,
+  SHOW_STORE_OFFER_TIMER,
+  SHOW_STORE_REVIEWS,
+  SHOW_STORE_SOCIAL_PROOF_TAG,
+  STORE_CHECKOUT_DISABLED_MESSAGE,
+  formatMoney,
+  formatReviewCount,
+} from "@/lib/store/product-format";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
 import type { StoreProductConfig } from "@/lib/store/product-content";
 import { cn } from "@/lib/utils";
@@ -40,33 +50,6 @@ const ProductImageZoomLightbox = dynamic(
 
 function prefetchZoomLightbox() {
   void import("@/components/store/product-image-zoom-lightbox");
-}
-
-function RazorpayLogo({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn(
-        "store-razorpay-logo-sm inline-flex items-center gap-1.5",
-        className,
-      )}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden
-        focusable="false"
-        className="size-4 shrink-0"
-      >
-        <path
-          fill="#072654"
-          d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z"
-        />
-      </svg>
-      <span className="font-semibold tracking-tight text-[#072654]">
-        Razorpay
-      </span>
-    </span>
-  );
 }
 
 function pad2(value: number) {
@@ -435,7 +418,7 @@ export function ProductHero({ product }: Props) {
     };
 
     const runWarmup = () => {
-      if (cancelled) return;
+      if (cancelled || !ENABLE_STORE_CHECKOUT) return;
       prefetchRazorpayCheckout();
       void fetch("/api/store/razorpay/order", {
         method: "GET",
@@ -525,6 +508,10 @@ export function ProductHero({ product }: Props) {
    * Razorpay asks for email + phone on its checkout screen.
    */
   async function handleBuy() {
+    if (!ENABLE_STORE_CHECKOUT) {
+      setPayError(STORE_CHECKOUT_DISABLED_MESSAGE);
+      return;
+    }
     if (checkoutLock.current || startingCheckout) return;
 
     checkoutLock.current = true;
@@ -629,12 +616,12 @@ export function ProductHero({ product }: Props) {
               priority
               sizes="(max-width: 1024px) 100vw, 52vw"
             />
-            {product.socialProofTag ? (
+            {SHOW_STORE_SOCIAL_PROOF_TAG && product.socialProofTag ? (
               <span
                 className={cn(
                   "store-social-proof",
                   isCustomProduct &&
-                    "!top-auto !bottom-3 !left-3 !bg-gradient-to-r !from-red-600 !via-orange-600 !to-amber-500 !text-white !border-white/40 !rounded-full !px-3.5 !py-1.5 !text-xs sm:!text-[13px] !font-extrabold !tracking-wide !shadow-[0_4px_18px_rgba(220,38,38,0.55)] ring-2 ring-white/50"
+                  "!top-auto !bottom-3 !left-3 !bg-gradient-to-r !from-red-600 !via-orange-600 !to-amber-500 !text-white !border-white/40 !rounded-full !px-3.5 !py-1.5 !text-xs sm:!text-[13px] !font-extrabold !tracking-wide !shadow-[0_4px_18px_rgba(220,38,38,0.55)] ring-2 ring-white/50"
                 )}
               >
                 {product.socialProofTag}
@@ -689,10 +676,11 @@ export function ProductHero({ product }: Props) {
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <ProductStars rating={product.rating} />
+            <ProductStars rating={SHOW_STORE_REVIEWS ? product.rating : 0} />
             <span className="text-sm text-[var(--store-muted)]">
-              {product.rating.toFixed(1)} ·{" "}
-              {formatReviewCount(product.reviewCount)} customers
+              {SHOW_STORE_REVIEWS
+                ? `${product.rating.toFixed(1)} · ${formatReviewCount(product.reviewCount)} customers`
+                : "0.0"}
             </span>
           </div>
 
@@ -706,9 +694,11 @@ export function ProductHero({ product }: Props) {
                   {formatMoney(product.compareAtPrice, product.currencySymbol)}
                 </p>
               ) : null}
-              <span className="pb-1 text-xs sm:text-sm text-[var(--store-muted)] font-normal">
-                (GST included)
-              </span>
+              {SHOW_STORE_GST_INCLUDED ? (
+                <span className="pb-1 text-xs sm:text-sm text-[var(--store-muted)] font-normal">
+                  (GST included)
+                </span>
+              ) : null}
             </div>
             {product.compareAtPrice != null &&
               product.compareAtPrice > unitPrice ? (
@@ -723,7 +713,7 @@ export function ProductHero({ product }: Props) {
               </div>
             ) : null}
           </div>
-          <OfferCountdown />
+          {SHOW_STORE_OFFER_TIMER ? <OfferCountdown /> : null}
 
           <ul className="store-highlights">
             {product.highlights.map((item) => {
@@ -733,8 +723,12 @@ export function ProductHero({ product }: Props) {
               const points =
                 typeof item === "string" ? undefined : item.points;
               const isBonusHighlight = Boolean(
-                badge && /bonus|🎁/i.test(badge),
+                (badge && /bonus|🎁/i.test(badge)) ||
+                  (points && points.length > 0 && /bonus/i.test(text)),
               );
+              if (!SHOW_STORE_BONUSES && isBonusHighlight) {
+                return null;
+              }
               const hasBonusPoints = Boolean(points && points.length > 0);
               return (
                 <li
@@ -878,10 +872,10 @@ export function ProductHero({ product }: Props) {
                 className="h-auto w-auto max-w-[190px] sm:max-w-[220px] max-h-5 object-contain"
               />
             </div>
-            <div className="store-pay-secure !mt-1" aria-label="Secured by Razorpay">
+            <div className="store-pay-secure !mt-1" aria-label="Secured by Cashfree">
               <Lock className="size-3.5 shrink-0 text-emerald-600" />
               <span>Secured by</span>
-              <RazorpayLogo />
+              <CashfreeLogo />
             </div>
             <p className="text-center text-xs text-[var(--store-muted)]">
               Instant Google Drive link after payment
@@ -902,7 +896,7 @@ export function ProductHero({ product }: Props) {
               <span className="text-[11px] sm:text-xs font-bold text-slate-800 leading-tight">
                 Safe & Secure
               </span>
-              <span className="text-[10px] text-slate-500 hidden sm:inline">Razorpay Checkout</span>
+              <span className="text-[10px] text-slate-500 hidden sm:inline">Cashfree Checkout</span>
             </div>
             <div className="rounded-xl border border-slate-200/90 bg-white/90 p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center gap-0.5">
               <span className="text-base sm:text-lg">♾️</span>
@@ -911,14 +905,6 @@ export function ProductHero({ product }: Props) {
               </span>
               <span className="text-[10px] text-slate-500 hidden sm:inline">No Watermark</span>
             </div>
-          </div>
-
-          {/* 7-Days Money Back Guarantee Trust Badge */}
-          <div className="mt-3 flex items-center justify-center gap-2.5 rounded-2xl border-2 border-emerald-300/90 bg-emerald-50/95 py-2.5 sm:py-3 px-4 text-center shadow-xs">
-            <ShieldCheck className="size-5 sm:size-6 shrink-0 text-emerald-600" strokeWidth={2.5} />
-            <span className="text-sm sm:text-base font-black text-emerald-950 tracking-tight">
-              7-Days Money Back Guarantee
-            </span>
           </div>
         </section>
       </div>
@@ -936,10 +922,12 @@ export function ProductHero({ product }: Props) {
             ) : null}
           </div>
           <div className="store-sticky-buy-actions flex flex-col lg:flex-row lg:items-center lg:justify-end gap-2 lg:gap-4">
-            <p className="text-center lg:text-left !text-base sm:!text-lg lg:!text-xl font-black tracking-tight text-slate-900 leading-tight">
-              <span>Offer Ends Today. </span>
-              <span className="text-red-600 font-black">HURRY UP!</span>
-            </p>
+            {SHOW_STORE_OFFER_TIMER ? (
+              <p className="text-center lg:text-left !text-base sm:!text-lg lg:!text-xl font-black tracking-tight text-slate-900 leading-tight">
+                <span>Offer Ends Today. </span>
+                <span className="text-red-600 font-black">HURRY UP!</span>
+              </p>
+            ) : null}
             <StoreBuyCtaButton
               onClick={() => void handleBuy()}
               disabled={startingCheckout}
@@ -959,11 +947,11 @@ export function ProductHero({ product }: Props) {
             ) : (
               <div
                 className="store-pay-secure store-pay-secure-sticky"
-                aria-label="Secured by Razorpay"
+                aria-label="Secured by Cashfree"
               >
                 <Lock className="size-3 shrink-0 text-[var(--store-accent)]" />
                 <span>Secured by</span>
-                <RazorpayLogo className="store-razorpay-logo-sm" />
+                <CashfreeLogo className="store-cashfree-logo-sm" />
               </div>
             )}
           </div>

@@ -18,9 +18,6 @@ export function ShopHomePage() {
             </span>
           </div>
           <nav className="flex items-center gap-3 sm:gap-4 text-sm text-[var(--store-muted)]">
-            <Link href="#products" className="hover:text-[var(--store-ink)] transition-colors">
-              All products
-            </Link>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center rounded-lg border border-[var(--store-line)] bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[var(--store-ink)] shadow-xs transition-colors hover:bg-slate-50 hover:border-slate-300"
@@ -37,7 +34,7 @@ export function ShopHomePage() {
             <div className="shop-hero-copy">
               <p className="store-eyebrow">Digital products store</p>
               <h1 className="shop-hero-title">
-                Premium lead databases & growth tools
+                Premium B2B directories & growth tools
               </h1>
               <p className="shop-hero-subtitle">
                 High quality. High Accuracy. Affordable price
@@ -85,6 +82,12 @@ export function ShopHomePage() {
               className="hover:text-[var(--store-ink)] hover:underline"
             >
               Refunds
+            </Link>
+            <Link
+              href="/delivery-policy"
+              className="hover:text-[var(--store-ink)] hover:underline"
+            >
+              Delivery
             </Link>
             <Link
               href="/contact"

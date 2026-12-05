@@ -219,8 +219,8 @@ export const usaLeads: StoreProductConfig = {
   ],
 
   howItWorks: [
-    "Secure Checkout: Pay ₹297 once with Razorpay on this page.",
-    "Secure Checkout: Pay ₹397 once with Razorpay on this page.",
+    "Secure Checkout: Pay ₹297 once with Cashfree on this page.",
+    "Secure Checkout: Pay ₹397 once with Cashfree on this page.",
     "Instant Delivery: You are redirected to a secure download page with the USA database, bonuses, and scraper tool. Backup links also arrive by email.",
     "Download & Launch: Open the Excel or CSV files, import into your tools, and start outreach the same day.",
   ],
@@ -252,7 +252,7 @@ export const usaLeads: StoreProductConfig = {
   secondaryButtonLabel: "Add to cart",
   buyUrl: "#buy",
   footerNote:
-    "Pay securely with Razorpay · Instant Google Drive link after payment",
+    "Pay securely with Cashfree · Instant Google Drive link after payment",
 
   finalCta: {
     headline: "Take Action Now, Don't Regret Later.",

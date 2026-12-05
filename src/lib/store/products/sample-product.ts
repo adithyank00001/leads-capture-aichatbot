@@ -73,17 +73,13 @@ export const sampleProduct: StoreProductConfig = {
         "Direct Google Drive link unlocked immediately after payment",
     },
     {
-      title: "Safe & Secure: Razorpay Checkout",
-      description: "100% encrypted and safe payment processing via Razorpay",
+      title: "Safe & Secure: Cashfree Checkout",
+      description: "100% encrypted and safe payment processing via Cashfree",
     },
     {
       title: "Lifetime Access: No Watermark",
       description:
         "Organized Excel files with full lifetime access & no watermarks",
-    },
-    {
-      title: "7-Days Money Back Guarantee",
-      description: "Full refund protection if you don't get immediate access",
     },
   ],
 
@@ -193,7 +189,7 @@ export const sampleProduct: StoreProductConfig = {
   ],
 
   howItWorks: [
-    "Secure Checkout: Choose your payment method and complete the purchase via Razorpay on this page.",
+    "Secure Checkout: Choose your payment method and complete the purchase via Cashfree on this page.",
     "Instant Delivery: You will immediately receive an email containing your secure Google Drive access link.",
     "Download & Launch: Download the Excel files, import the contacts into your marketing tools, and start making revenue from the very next day.",
   ],
@@ -202,7 +198,7 @@ export const sampleProduct: StoreProductConfig = {
     {
       question: "When will I receive my product?",
       answer:
-        "Instantly. As soon as your Razorpay payment clears, the Google Drive link will appear on your screen and be sent to your email.",
+        "Instantly. As soon as your Cashfree payment clears, the Google Drive link will appear on your screen and be sent to your email.",
     },
     {
       question: "How long will I have access to the content in the database?",
@@ -229,7 +225,7 @@ export const sampleProduct: StoreProductConfig = {
   buyButtonLabel: "Download My Leads Now",
   secondaryButtonLabel: "Add to cart",
   buyUrl: "#buy",
-  footerNote: "Pay securely with Razorpay · Instant Google Drive link after payment",
+  footerNote: "Pay securely with Cashfree · Instant Google Drive link after payment",
   finalCta: {
     headline: "Take Action Now, Don't Regret Later.",
     body: "Next time the price will be higher — don't miss this opportunity.",

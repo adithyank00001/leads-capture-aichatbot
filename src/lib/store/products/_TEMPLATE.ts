@@ -139,5 +139,5 @@ export const templateProduct: StoreProductConfig = {
   secondaryButtonLabel: "Add to cart",
   /** Keep "#buy". Checkout is handled by the shared Razorpay flow. */
   buyUrl: "#buy",
-  footerNote: "Pay securely with Razorpay · Instant download after payment",
+  footerNote: "Pay securely with Cashfree · Instant download after payment",
 };

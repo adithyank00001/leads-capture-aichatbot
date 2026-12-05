@@ -78,7 +78,7 @@ export const hniDatabase: StoreProductConfig = {
       description: "Excel & CSV files available immediately after payment",
     },
     {
-      title: "Secure Razorpay checkout",
+      title: "Secure Cashfree checkout",
       description: "256-bit encrypted checkout with instant delivery",
     },
   ],
@@ -236,7 +236,7 @@ export const hniDatabase: StoreProductConfig = {
   buyButtonLabel: "Download HNI Database Now",
   secondaryButtonLabel: "Add to cart",
   buyUrl: "#buy",
-  footerNote: "Pay securely with Razorpay · Instant Google Drive link after payment",
+  footerNote: "Pay securely with Cashfree · Instant Google Drive link after payment",
   finalCta: {
     headline: "Take Action Now, Don't Regret Later.",
     body: "Next time the price will be higher — get 10 Lakh+ India HNI contacts today for just ₹397.",

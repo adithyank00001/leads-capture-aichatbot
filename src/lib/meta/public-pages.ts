@@ -1,3 +1,5 @@
+import { isStoreProductHidden } from "@/lib/store/hidden-products";
+
 /** Public marketing / checkout funnel paths that should send Meta PageView. */
 
 export const PUBLIC_META_PAGE_PATHS = [
@@ -14,6 +16,7 @@ export const PUBLIC_META_PAGE_PATHS = [
   "/privacy-policy",
   "/terms-of-service",
   "/refund-policy",
+  "/delivery-policy",
 ] as const;
 
 const PUBLIC_PAGE_EXACT = new Set<string>(PUBLIC_META_PAGE_PATHS);
@@ -36,6 +39,7 @@ export const META_PAGE_CONTENT_NAMES: Record<string, string> = {
   "/privacy-policy": "Privacy Policy",
   "/terms-of-service": "Terms of Service",
   "/refund-policy": "Refund Policy",
+  "/delivery-policy": "Shipping & Delivery Policy",
 };
 
 export function isPublicMetaPagePath(pathname: string): boolean {
@@ -53,7 +57,14 @@ export function isPublicMetaPagePath(pathname: string): boolean {
   }
 
   const clean = pathname.replace(/\/+$/, "") || "/";
-  return PUBLIC_PAGE_EXACT.has(clean) || STORE_SLUG_PRODUCT_PATH.test(clean);
+  if (clean === "/store/product") {
+    return !isStoreProductHidden("pan-india-leads-2026");
+  }
+  const slugMatch = STORE_SLUG_PRODUCT_PATH.exec(clean)?.[1];
+  if (slugMatch) {
+    return !isStoreProductHidden(slugMatch);
+  }
+  return PUBLIC_PAGE_EXACT.has(clean);
 }
 
 /** Friendly content_name for a public page path, or null if unknown. */
@@ -63,12 +74,18 @@ export function getMetaPageContentName(pathname: string): string | null {
   }
 
   const clean = pathname.replace(/\/+$/, "") || "/";
+  if (clean === "/store/product" && isStoreProductHidden("pan-india-leads-2026")) {
+    return null;
+  }
   const exact = META_PAGE_CONTENT_NAMES[clean] || META_PAGE_CONTENT_NAMES[pathname];
   if (exact) {
     return exact;
   }
 
   const slug = STORE_SLUG_PRODUCT_PATH.exec(clean)?.[1] || STORE_SLUG_PRODUCT_PATH.exec(pathname)?.[1];
+  if (slug && isStoreProductHidden(slug)) {
+    return null;
+  }
   return slug ? `Store Product: ${slug}` : null;
 }
 

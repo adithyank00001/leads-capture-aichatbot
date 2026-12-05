@@ -11,20 +11,21 @@ import { publicConfig } from "@/lib/config";
 export const metadata: Metadata = {
   title: `Terms of Service — ${publicConfig.appName}`,
   description:
-    "Terms governing purchase and use of growscaleX digitally delivered lead-database products and related storefront services.",
+    "Terms governing the purchase and use of growscaleX digital products, downloadable digital goods, and related storefront services.",
 };
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPageShell title="Terms of Service" updated="18/09/2026">
+    <LegalPageShell title="Terms of Service" updated="December 2, 2026">
       <LegalP>
         These Terms of Service (the &quot;Terms&quot;) form a binding agreement
         between you (&quot;Purchaser,&quot; &quot;you,&quot; or
         &quot;User&quot;) and growscaleX concerning access to the digital
         products storefront and the acquisition of electronically delivered
-        merchandise, including without limitation aggregated contact databases,
-        niche lead compilations, templates, scripts, and ancillary downloadable
-        files (collectively, &quot;Digital Goods&quot;). Completion of checkout,
+        products and digital goods, including without limitation downloadable
+        files, digital business resources, templates, guides, software tools,
+        and ancillary digital materials (collectively, &quot;Digital Goods&quot;).
+        Completion of checkout,
         initiation of payment, or continued browsing after notice of these Terms
         constitutes assent. If you do not agree, discontinue use immediately and
         do not consummate any purchase.
@@ -33,8 +34,8 @@ export default function TermsOfServicePage() {
       <LegalSection>
         <LegalH2>1. Nature of the offering</LegalH2>
         <LegalP>
-          Digital Goods are informational products supplied via electronic
-          transmission (including Google Drive links, file downloads, or
+          Digital Goods are digital products supplied via electronic
+          transmission (including cloud download links, direct file downloads, or
           functionally equivalent delivery mechanisms). Upon successful payment
           confirmation, the Purchaser receives access credentials or download
           pathways constituting full performance of the Operator&apos;s delivery
@@ -50,19 +51,20 @@ export default function TermsOfServicePage() {
           Subject to timely payment and these Terms, the Operator grants a
           limited, non-exclusive, non-transferable, revocable-for-breach license
           to use purchased Digital Goods for the Purchaser&apos;s own lawful
-          internal marketing, outreach, and research purposes. You shall not
-          resell, sublicense, publicly redistribute, or commercially republish
-          the raw datasets as a competing data product without prior written
-          consent. Reverse engineering of delivery systems, scraping of the
-          storefront, or circumvention of access controls is prohibited.
+          internal business, research, or personal purposes. You shall not
+          resell, sublicense, publicly redistribute, share, or commercially
+          republish purchased Digital Goods or source files as a competing
+          digital product without prior written consent. Reverse engineering of
+          delivery systems, automated harvesting of storefront content, or
+          circumvention of access controls is prohibited.
         </LegalP>
       </LegalSection>
 
       <LegalSection>
-        <LegalH2>3. Payments; Razorpay; taxes</LegalH2>
+        <LegalH2>3. Payments; Cashfree; taxes</LegalH2>
         <LegalP>
           Prices displayed are denominated as indicated on the product page and
-          are payable through Razorpay or such alternate processors as the
+          are payable through Cashfree or such alternate processors as the
           Operator may designate. By authorizing payment you also accept the
           processor&apos;s applicable terms. The Operator does not store full
           card credentials. Applicable taxes, duties, or banking fees imposed by
@@ -90,30 +92,32 @@ export default function TermsOfServicePage() {
       </LegalSection>
 
       <LegalSection>
-        <LegalH2>5. Disclaimers regarding data quality and results</LegalH2>
+        <LegalH2>5. Disclaimers regarding product quality and outcomes</LegalH2>
         <LegalP>
           Digital Goods are provided on an &quot;AS IS&quot; and &quot;AS
           AVAILABLE&quot; basis. While reasonable efforts are made to furnish
-          useful compilations, the Operator does not warrant uninterrupted
-          accuracy, completeness, deliverability of every contact record,
-          suitability for a particular campaign, or any specific revenue outcome.
-          Conversion rates, bounce rates, and connect rates are influenced by
-          factors outside the Operator&apos;s control, including Purchaser
-          messaging, tooling, timing, and compliance posture. No oral or written
-          statement constitutes a guarantee of business results.
+          accurate, well-structured, and useful digital products, the Operator
+          does not warrant uninterrupted availability, error-free content,
+          suitability for a particular use case, or any specific commercial,
+          financial, or revenue outcome. Results depend on factors outside the
+          Operator&apos;s control, including the Purchaser&apos;s
+          implementation, tools, timing, and compliance posture. No oral or
+          written statement constitutes a guarantee of business or financial
+          results.
         </LegalP>
       </LegalSection>
 
       <LegalSection>
         <LegalH2>6. Compliance and lawful use</LegalH2>
         <LegalP>
-          The Purchaser alone is responsible for ensuring that any use of
-          acquired contacts complies with applicable telemarketing, WhatsApp,
-          email, SMS, Do-Not-Call, GDPR/DPDP-equivalent, and spam laws in each
-          jurisdiction of outreach. Purchase does not include legal advice or a
-          license to engage in unlawful solicitation. The Operator may suspend
-          future sales to parties reasonably believed to be misusing Digital
-          Goods.
+          The Purchaser alone is responsible for ensuring that any use,
+          deployment, or implementation of purchased Digital Goods complies with
+          all applicable local, national, and international laws, regulations,
+          platform terms, and industry standards in the Purchaser&apos;s
+          jurisdiction. Purchase does not include legal advice or a license to
+          engage in any unlawful or unauthorized activity. The Operator may
+          suspend or restrict future sales to parties reasonably believed to be
+          misusing Digital Goods.
         </LegalP>
       </LegalSection>
 
@@ -146,14 +150,14 @@ export default function TermsOfServicePage() {
         <LegalP>
           Notices and inquiries regarding these Terms may be directed to{" "}
               <a
-                href="mailto:growscalexx@gmail.com"
+                href="mailto:support@growscalex.com"
                 className="font-medium text-[var(--landing-orange)] hover:underline"
               >
-                growscalexx@gmail.com
+                support@growscalex.com
           </a>{" "}
-          or submitted through{" "}
+          or via{" "}
           <a href="/contact" className="font-medium text-[var(--landing-orange)] hover:underline">
-            the contact form
+            our Contact page
           </a>
           . The Operator may update these Terms prospectively by posting a
           revised version; material continued use thereafter constitutes

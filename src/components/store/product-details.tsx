@@ -6,7 +6,14 @@ import { ProductReviewFormLazy } from "@/components/store/product-review-form-la
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreFinalCtaBuyButton } from "@/components/store/store-buy-cta-button";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
+import { SHOW_STORE_BONUSES, SHOW_STORE_REVIEWS } from "@/lib/store/product-format";
 import type { StoreProductContent } from "@/lib/store/product-content";
+
+const DEFAULT_SUPPORT_FAQ = {
+  question: "Do you provide customer support?",
+  answer:
+    "Yes, we are always here to help! You can reach out to us anytime at support@growscalex.com, and we will get back to you with a solution within 24 hours.",
+} as const;
 
 export function ProductDetails({
   product,
@@ -15,6 +22,14 @@ export function ProductDetails({
   product: StoreProductContent;
   children?: ReactNode;
 }) {
+  const faqs = product.faqs.some(
+    (faq) =>
+      faq.question.trim().toLowerCase() ===
+      DEFAULT_SUPPORT_FAQ.question.toLowerCase(),
+  )
+    ? product.faqs
+    : [...product.faqs, DEFAULT_SUPPORT_FAQ];
+
   return (
     <section className="store-details" aria-label="Product details">
       <article className="store-included">
@@ -38,7 +53,7 @@ export function ProductDetails({
             );
           })}
         </ul>
-        {product.bonusIncluded.length > 0 ? (
+        {SHOW_STORE_BONUSES && product.bonusIncluded.length > 0 ? (
           <div className="store-bonus-wrap">
             <p className="store-bonus-surprise">
               Wait… we have a surprise for you.
@@ -168,7 +183,7 @@ export function ProductDetails({
         ) : null}
       </article>
 
-      {product.reviews.length > 0 ? (
+      {SHOW_STORE_REVIEWS && product.reviews.length > 0 ? (
         <section className="store-reviews" aria-label="Customer reviews">
           <h2>Customer reviews</h2>
           <ul className="store-reviews-list">
@@ -224,7 +239,7 @@ export function ProductDetails({
         <div className="store-faq">
           <h2>FAQ</h2>
           <div className="divide-y divide-[var(--store-line)]">
-            {product.faqs.map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-[var(--store-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -236,23 +251,6 @@ export function ProductDetails({
               </details>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Guaranteed Purchase Box */}
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100">
-          <ShieldCheck className="size-8" />
-        </div>
-        <div className="flex-1">
-          <h3 className="text-lg font-bold text-[var(--store-ink)]">
-            7-Days Money Back Guarantee
-          </h3>
-          <p className="mt-1 text-sm text-[var(--store-muted)]">
-            Access link is generated on your screen immediately upon successful checkout and also
-            emailed to you for permanent access. If you don&apos;t get access, you will receive a
-            full refund — so there is no risk for you.
-          </p>
         </div>
       </div>
 

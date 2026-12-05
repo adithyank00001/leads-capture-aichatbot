@@ -4,6 +4,7 @@
  * (src/lib/store/products). Teaser cards below are display-only.
  */
 
+import { isStoreProductHidden } from "@/lib/store/hidden-products";
 import {
   getPublishedStoreProducts,
   getStoreProductPath,
@@ -101,5 +102,7 @@ if (publishedIds.has("business-and-real-estate-owner-db")) {
 
 export const shopCatalog: CatalogProduct[] = [
   ...publishedCards,
-  ...teaserCards.filter((card) => !publishedIds.has(card.id)),
+  ...teaserCards.filter(
+    (card) => !publishedIds.has(card.id) && !isStoreProductHidden(card.id),
+  ),
 ];

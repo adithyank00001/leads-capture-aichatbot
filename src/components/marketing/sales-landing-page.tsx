@@ -1170,6 +1170,12 @@ export function SalesLandingPage({
                 >
                   Refund Policy
                 </Link>
+                <Link
+                  href="/delivery-policy"
+                  className="text-[13px] font-medium text-[#5B6B7C] hover:text-[var(--landing-navy)] hover:underline"
+                >
+                  Delivery Policy
+                </Link>
               </nav>
               <p className="text-[13px] text-[#8B9AAB]">
                 © {new Date().getFullYear()} {publicConfig.appName}. All rights

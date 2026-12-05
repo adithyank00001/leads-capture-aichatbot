@@ -6,11 +6,18 @@
  */
 
 import type { StoreProductConfig } from "@/lib/store/product-content";
+import {
+  HIDDEN_STORE_PRODUCT_SLUGS,
+  isStoreProductHidden,
+} from "@/lib/store/hidden-products";
 import { carOwnersDatabase } from "@/lib/store/products/car-owners-database";
+import { crmBlueprint } from "@/lib/store/products/crm-blueprint";
 import { hniDatabase } from "@/lib/store/products/hni-database";
 import { panIndiaLeads2026 } from "@/lib/store/products/pan-india-leads-2026";
 import { sampleProduct } from "@/lib/store/products/sample-product";
+import { usaB2bLeads } from "@/lib/store/products/usa-b2b-leads";
 import { usaLeads } from "@/lib/store/products/usa-leads";
+import { whatsappScripts } from "@/lib/store/products/whatsapp-scripts";
 import { panIndiaLeadsDiscount297 } from "@/lib/store/products/x9k2p7m4q8";
 
 /**
@@ -33,6 +40,9 @@ export const GROWSCALE_PRODUCT_SLUGS = [
   "pan-india-leads-2026",
   "x9k2p7m4q8",
   "usa-leads",
+  "usa-b2b-leads",
+  "whatsapp-scripts",
+  "crm-blueprint",
   "hni-database",
   "business-and-real-estate-owner-db",
   "business-real-estate-leads",
@@ -55,6 +65,9 @@ export function isGrowscaleProductSlug(slug: string | null | undefined): boolean
     clean === LIVE_ADS_PRODUCT_SLUG ||
     clean === DISCOUNT_INDIAN_DATABASE_SLUG ||
     clean === "usa-leads" ||
+    clean === "usa-b2b-leads" ||
+    clean === "whatsapp-scripts" ||
+    clean === "crm-blueprint" ||
     clean === "hni-database" ||
     clean === "business-and-real-estate-owner-db" ||
     clean === "business-real-estate-leads" ||
@@ -89,12 +102,15 @@ function withLivePriceOverride(product: StoreProductConfig): StoreProductConfig 
  * 2. Add it to this list.
  */
 const REGISTERED_PRODUCTS: StoreProductConfig[] = [
+  whatsappScripts,
+  crmBlueprint,
   panIndiaLeads2026,
   usaLeads,
   hniDatabase,
   panIndiaLeadsDiscount297,
   sampleProduct,
   carOwnersDatabase,
+  usaB2bLeads,
 ];
 
 export const storeProducts: StoreProductConfig[] =
@@ -147,10 +163,14 @@ export function getStoreProductForPurchaseSlug(
   return getStoreProductBySlug(trimmed);
 }
 
-/** Products shown on the store homepage (published: true). */
+/** Products shown on the store homepage (published: true and not hidden). */
 export function getPublishedStoreProducts(): StoreProductConfig[] {
-  return storeProducts.filter((product) => product.published);
+  return storeProducts.filter(
+    (product) => product.published && !isStoreProductHidden(product.slug),
+  );
 }
+
+export { HIDDEN_STORE_PRODUCT_SLUGS, isStoreProductHidden };
 
 /** Public page URL for a product. Live ads product always uses /store/product. */
 export function getStoreProductPath(product: Pick<StoreProductConfig, "slug">): string {

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPageShell title="Refund Policy" updated="18/09/2026">
+    <LegalPageShell title="Refund Policy" updated="December 2, 2026">
       <LegalP>
         This Refund Policy sets forth the exclusive and exhaustive framework
         governing any purported claim for reimbursement, reversal, credit,
@@ -55,14 +55,15 @@ export default function RefundPolicyPage() {
           digital access has been delivered or made available, including without
           limitation where the Purchaser alleges: change of mind; buyer&apos;s
           remorse; insufficient familiarity with digital-goods characteristics;
-          dissatisfaction with dataset composition, freshness, niche coverage,
-          or formatting; lower-than-expected outreach performance; inability to
-          open files due to Purchaser-side software limitations; loss of email
-          access; deletion of Drive bookmarks; sharing credentials with third
-          parties; or any analogous post-delivery circumstance. Because control
-          over the disseminated informational corpus has passed, refund demands
-          predicated on continued Operator &quot;possession&quot; of the product
-          are commercially and technically inapposite and are hereby rejected.
+          dissatisfaction with product structure, scope, or formatting;
+          lower-than-expected business or campaign results; inability to open
+          files due to Purchaser-side software or device limitations; loss of
+          email access; deletion of access bookmarks; sharing access credentials
+          with third parties; or any analogous post-delivery circumstance.
+          Because control over the delivered digital files has passed, refund
+          demands predicated on continued Operator &quot;possession&quot; of
+          the product are commercially and technically inapposite and are hereby
+          rejected.
         </LegalP>
       </LegalSection>
 
@@ -76,10 +77,10 @@ export default function RefundPolicyPage() {
           payment disputes initiated by the Purchaser, or processor delays), the
           Purchaser may notify{" "}
               <a
-                href="mailto:growscalexx@gmail.com"
+                href="mailto:support@growscalex.com"
                 className="font-medium text-[var(--landing-orange)] hover:underline"
               >
-                growscalexx@gmail.com
+                support@growscalex.com
               </a>{" "}
           for investigation. Remedies in such narrow contingency are limited, at
           the Operator&apos;s election, to completing delivery or refunding the
@@ -104,9 +105,9 @@ export default function RefundPolicyPage() {
         <LegalH2>5. No implied warranties of outcomes</LegalH2>
         <LegalP>
           Refund ineligibility is reinforced by the absence of any warranty that
-          Digital Goods will produce particular revenue, lead-conversion, or
-          engagement metrics. Performance variance is an inherent risk of
-          marketing datasets and does not reopen refund eligibility.
+          Digital Goods will produce particular revenue, conversion, traffic,
+          or business outcomes. Performance and results vary based on purchaser
+          execution and market conditions and do not reopen refund eligibility.
         </LegalP>
       </LegalSection>
 
@@ -115,10 +116,10 @@ export default function RefundPolicyPage() {
         <LegalP>
           Questions concerning this Policy may be directed to{" "}
               <a
-                href="mailto:growscalexx@gmail.com"
+                href="mailto:support@growscalex.com"
                 className="font-medium text-[var(--landing-orange)] hover:underline"
               >
-                growscalexx@gmail.com
+                support@growscalex.com
           </a>{" "}
           or via{" "}
           <a href="/contact" className="font-medium text-[var(--landing-orange)] hover:underline">

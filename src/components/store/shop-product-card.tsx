@@ -7,6 +7,7 @@ import { ChevronRight, Star, X } from "lucide-react";
 
 import type { CatalogProduct } from "@/lib/store/catalog";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
+import { SHOW_STORE_REVIEWS } from "@/lib/store/product-format";
 import { trackStoreHomeProductClick } from "@/lib/meta/store-track";
 import { cn } from "@/lib/utils";
 
@@ -84,9 +85,11 @@ export function ShopProductCard({ product }: { product: CatalogProduct }) {
 
       <div className="shop-card-body">
         <div className="mb-2 flex items-center gap-2">
-          <Stars rating={product.rating} />
+          <Stars rating={SHOW_STORE_REVIEWS ? product.rating : 0} />
           <span className="text-xs text-[var(--store-muted)]">
-            {product.rating.toFixed(1)} · {product.reviewCount}+
+            {SHOW_STORE_REVIEWS
+              ? `${product.rating.toFixed(1)} · ${product.reviewCount}+`
+              : "0.0"}
           </span>
         </div>
         <h3 className="shop-card-title">{product.title}</h3>

@@ -788,16 +788,16 @@
   line-height: 1.15;
 }
 
-.store-pay-secure-sticky .store-razorpay-logo-sm {
+.store-pay-secure-sticky .store-cashfree-logo-sm {
   gap: 0.2rem;
 }
 
-.store-pay-secure-sticky .store-razorpay-logo-sm svg {
-  width: 0.72rem;
+.store-pay-secure-sticky .store-cashfree-logo-sm svg {
+  width: 0.84rem;
   height: 0.72rem;
 }
 
-.store-pay-secure-sticky .store-razorpay-logo-sm span {
+.store-pay-secure-sticky .store-cashfree-logo-sm span {
   font-size: 0.72rem;
   font-weight: 600;
 }

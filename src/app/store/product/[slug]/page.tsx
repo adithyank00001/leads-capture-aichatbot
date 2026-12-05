@@ -6,6 +6,7 @@ import { StoreProductPage } from "@/components/store/product-page";
 import {
   DISCOUNT_INDIAN_DATABASE_SLUG,
   getStoreProductBySlug,
+  isStoreProductHidden,
   LIVE_ADS_PRODUCT_SLUG,
   storeProducts,
 } from "@/lib/store/products";
@@ -26,15 +27,25 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return storeProducts
-    .filter((product) => product.slug !== LIVE_ADS_PRODUCT_SLUG)
+    .filter(
+      (product) =>
+        product.slug !== LIVE_ADS_PRODUCT_SLUG &&
+        !isStoreProductHidden(product.slug),
+    )
     .map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getSlugProduct(slug);
-  if (!product) {
-    return {};
+  if (!product || isStoreProductHidden(product.slug)) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: { index: false, follow: false },
+      },
+    };
   }
 
   const image = product.images[0];
@@ -68,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StoreSlugProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getSlugProduct(slug);
-  if (!product) {
+  if (!product || isStoreProductHidden(product.slug)) {
     notFound();
   }
   if (slug === DISCOUNT_INDIAN_DATABASE_SLUG) {

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ProductImage } from "@/components/store/product-image";
 import { ProductStars } from "@/components/store/product-stars";
 import { shopCatalog, type CatalogProduct } from "@/lib/store/catalog";
-import { formatMoney } from "@/lib/store/product-format";
+import { SHOW_STORE_REVIEWS, formatMoney } from "@/lib/store/product-format";
 
 const EXPLORE_PRODUCT_IDS = [
   "usa-leads-premium",
@@ -70,10 +70,11 @@ export function ProductExploreSection({ bundlePrice }: { bundlePrice: number }) 
                 <p className="store-explore-card-title">{item.title}</p>
                 <p className="store-explore-card-sub">{item.subtitle}</p>
                 <div className="store-explore-card-rating">
-                  <ProductStars rating={item.rating} />
+                  <ProductStars rating={SHOW_STORE_REVIEWS ? item.rating : 0} />
                   <span>
-                    {item.rating.toFixed(1)} ·{" "}
-                    {Math.floor(item.reviewCount / 10) * 10}+ customers
+                    {SHOW_STORE_REVIEWS
+                      ? `${item.rating.toFixed(1)} · ${Math.floor(item.reviewCount / 10) * 10}+ customers`
+                      : "0.0"}
                   </span>
                 </div>
                 <p className="store-explore-card-price">

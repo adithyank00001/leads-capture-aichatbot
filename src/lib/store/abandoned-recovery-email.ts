@@ -168,7 +168,7 @@ export function buildAbandonedRecoveryEmailHtml(params: {
           <tr>
             <td style="background-color: #f8fafc; border-top: 1px solid #e4e7ec; padding: 20px 28px; text-align: center;">
               <p style="margin: 0 0 6px 0; font-size: 13px; font-weight: 600; color: #344054;">
-                🔒 Secured by Razorpay · Instant Google Drive delivery
+                🔒 Secured by Cashfree · Instant Google Drive delivery
               </p>
               <p style="margin: 0; font-size: 12px; color: #667085;">
                 Need help? Simply reply to this email or contact growscalexx@gmail.com<br>
@@ -216,7 +216,7 @@ What's included:
 - Instant delivery to your email right after payment
 - Lifetime access & Excel/CSV compatibility
 
-Pay securely via Razorpay on the link above:
+Pay securely via Cashfree on the link above:
 ${targetUrl}
 
 Questions? Reply directly to this email.

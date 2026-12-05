@@ -10,7 +10,10 @@ import {
   buildStorePurchaseCustomer,
 } from "@/lib/meta/store-purchase-meta";
 import { getStoreDownloadForSlug } from "@/lib/store/download";
-import { storeProduct } from "@/lib/store/product-content";
+import {
+  getPublishedStoreProducts,
+  getStoreProductPath,
+} from "@/lib/store/products";
 import {
   getPaidPurchaseByDownloadToken,
   getPaidPurchaseByPaymentId,
@@ -214,28 +217,36 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
               </p>
 
               {!isSampleProduct ? (
-                <div className="mt-5 rounded-2xl border-2 border-amber-300 bg-amber-50/90 p-4 sm:p-5 shadow-xs">
-                  <div className="flex items-start gap-3.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950 shadow-xs">
-                      <Mail className="size-5" aria-hidden="true" />
+                <div className="mt-5 rounded-2xl border-2 border-amber-300 bg-amber-50/90 p-3.5 sm:p-4 shadow-xs">
+                  <div className="flex items-start gap-3">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-400 text-slate-950 shadow-xs">
+                      <Mail className="size-4" aria-hidden="true" />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="inline-flex items-center rounded-full bg-amber-200/90 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-amber-950">
-                        Important Note
-                      </span>
-                      <p className="mt-2 text-sm font-medium text-amber-950">
-                        The file will also be sent to your email ID
+                    <div className="min-w-0 flex-1 text-sm leading-snug text-amber-950">
+                      <p className="font-medium">
+                        Also sent to{" "}
                         {verification.email ? (
-                          <> (<span className="font-bold underline decoration-amber-400">{verification.email}</span>)</>
-                        ) : null}
-                        .
+                          <span className="font-bold underline decoration-amber-400">
+                            {verification.email}
+                          </span>
+                        ) : (
+                          "your email"
+                        )}
+                        {" — "}
+                        check your{" "}
+                        <span className="rounded bg-amber-300/90 px-1 py-0.5 font-bold text-amber-950">
+                          Spam / Junk
+                        </span>{" "}
+                        folder.
                       </p>
-                      <p className="mt-1.5 text-sm font-bold text-amber-900">
-                        👉 If not visible in your inbox, please check your{" "}
-                        <span className="rounded bg-amber-300/90 px-1.5 py-0.5 font-extrabold text-amber-950 underline decoration-amber-600">
-                          SPAM or Junk folder
-                        </span>
-                        !
+                      <p className="mt-1 text-xs font-medium text-amber-900">
+                        Didn&apos;t receive it? Contact support team -{" "}
+                        <a
+                          href="mailto:support@growscalex.com"
+                          className="font-bold underline decoration-amber-600 hover:text-amber-950"
+                        >
+                          support@growscalex.com
+                        </a>
                       </p>
                     </div>
                   </div>
@@ -267,11 +278,25 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
                 checkout on the product page, or open the success link from your
                 payment email.
               </p>
-              <div className="mt-8">
-                <Link href="/store/product" className="store-btn-primary">
-                  Go to {storeProduct.title}
-                </Link>
-              </div>
+              {(() => {
+                const fallbackProduct = getPublishedStoreProducts()[0] ?? null;
+                return (
+                  <div className="mt-8">
+                    <Link
+                      href={
+                        fallbackProduct
+                          ? getStoreProductPath(fallbackProduct)
+                          : "/"
+                      }
+                      className="store-btn-primary"
+                    >
+                      {fallbackProduct
+                        ? `Go to ${fallbackProduct.title}`
+                        : "Back to store"}
+                    </Link>
+                  </div>
+                );
+              })()}
             </>
           )}
         </div>
