@@ -85,7 +85,9 @@ export default function RefundPolicyPage() {
           for investigation. Remedies in such narrow contingency are limited, at
           the Operator&apos;s election, to completing delivery or refunding the
           sum actually received for the undelivered order. This clause does not
-          create a general cooling-off right.
+          create a general cooling-off right. Where a refund is approved for an
+          undelivered order, it will be initiated within 48 hours and credited
+          back to the original payment method within 5–7 business days.
         </LegalP>
       </LegalSection>
 

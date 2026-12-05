@@ -9,7 +9,8 @@ export const whatsappScripts: StoreProductConfig = {
   contentId: "whatsapp-scripts",
   published: true,
 
-  catalogSubtitle: "Ready-to-send scripts for cold outreach & follow-ups",
+  catalogSubtitle:
+    "Ready-to-send scripts for B2B client communication & follow-ups",
   badge: undefined,
   topSelling: false,
 
@@ -30,7 +31,7 @@ export const whatsappScripts: StoreProductConfig = {
   title: "WhatsApp Outreach Scripts Pack",
   subtitleLead: "Stop staring at a blank chat.",
   subtitle:
-    "Ready-to-send WhatsApp scripts for cold outreach, warm introductions, objection handling, and deal-closing follow-ups.",
+    "Ready-to-send WhatsApp scripts for B2B introductions, client follow-ups, objection handling, and deal-closing conversations.",
   rating: 0,
   reviewCount: 0,
   socialProofTag: "",
@@ -67,15 +68,15 @@ export const whatsappScripts: StoreProductConfig = {
   ],
 
   description: [
-    "Most cold WhatsApp messages get ignored or blocked because they sound robotic, pushy, or way too long. Writing fresh openers and follow-ups from scratch for every prospect wastes hours every week.",
+    "Most B2B outreach messages get ignored or blocked because they sound robotic, pushy, or way too long. Writing fresh openers and follow-ups from scratch for every prospect wastes hours every week.",
     "The WhatsApp Outreach Scripts Pack gives you proven, conversational message frameworks built for real business conversations — simply swap in your offer details, copy, and send.",
   ],
-  aboutHeadline: "Turn Cold WhatsApp Contacts into Qualified Calls",
+  aboutHeadline: "Turn Business Inquiries into Qualified Calls",
   useCases: [
     {
-      title: "💬 First-Touch Cold Openers",
+      title: "💬 First-Touch Introduction Openers",
       description:
-        "Short, natural opening messages that earn a reply without sounding like a broadcast blast.",
+        "Short, natural opening messages that earn a reply in professional B2B conversations.",
     },
     {
       title: "🔁 Automated & Manual Follow-Ups",
@@ -98,11 +99,11 @@ export const whatsappScripts: StoreProductConfig = {
   includedNote:
     "Organized by outreach stage so your sales team or founders can pick the exact script in seconds.",
   included: [
-    { label: "Cold WhatsApp Opening Scripts (B2B & Local Businesses)" },
+    { label: "B2B Business Introduction Scripts (SMEs & Local Businesses)" },
     { label: "Follow-Up Sequences (No-Reply Revival Templates)" },
     { label: "Price & Budget Objection Handling Scripts" },
     { label: "Call Booking & Demo Confirmation Templates" },
-    { label: "Re-Engagement Messages for Old Leads" },
+    { label: "Client Follow-Up & Re-Engagement Templates" },
     { label: "Best-Practice Sending & Formatting Checklist" },
   ],
   bonusIncluded: [],

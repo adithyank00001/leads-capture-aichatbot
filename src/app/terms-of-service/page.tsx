@@ -20,7 +20,8 @@ export default function TermsOfServicePage() {
       <LegalP>
         These Terms of Service (the &quot;Terms&quot;) form a binding agreement
         between you (&quot;Purchaser,&quot; &quot;you,&quot; or
-        &quot;User&quot;) and growscaleX concerning access to the digital
+        &quot;User&quot;) and GrowScaleX (operated by Adithyan K, Proprietor)
+        concerning access to the digital
         products storefront and the acquisition of electronically delivered
         products and digital goods, including without limitation downloadable
         files, digital business resources, templates, guides, software tools,

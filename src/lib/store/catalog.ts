@@ -66,7 +66,7 @@ const teaserCards: CatalogProduct[] = [
   {
     id: "whatsapp-scripts",
     title: "WhatsApp Outreach Scripts Pack",
-    subtitle: "Ready-to-send scripts for cold outreach & follow-ups",
+    subtitle: "Ready-to-send scripts for B2B client communication & follow-ups",
     price: 149,
     compareAtPrice: 799,
     currencySymbol: "₹",

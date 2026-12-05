@@ -30,6 +30,42 @@ export default function ContactPage() {
             Email us for order help or delivery support.
           </p>
         </div>
+
+        <div className="rounded-lg border border-[#D8E2EC] bg-[#F7FAFC] px-4 py-4 sm:px-5">
+          <p className="text-sm font-medium text-[var(--landing-navy)]">
+            Legal Entity
+          </p>
+          <p className="mt-1 text-[17px] font-semibold text-[var(--landing-navy)]">
+            GrowScaleX (Proprietor: Adithyan K)
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-[#D8E2EC] bg-[#F7FAFC] px-4 py-4 sm:px-5">
+          <p className="text-sm font-medium text-[var(--landing-navy)]">
+            Phone / WhatsApp Support
+          </p>
+          <p className="mt-1 text-[17px] font-semibold text-[var(--landing-navy)]">
+            <a
+              href="tel:+918891993882"
+              className="text-[var(--landing-orange)] hover:underline"
+            >
+              +91 8891993882
+            </a>{" "}
+            <span className="text-sm font-normal text-[#5B6B7C]">
+              (Mon–Sat, 10:00 AM – 6:00 PM IST)
+            </span>
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-[#D8E2EC] bg-[#F7FAFC] px-4 py-4 sm:px-5">
+          <p className="text-sm font-medium text-[var(--landing-navy)]">
+            Operating Address
+          </p>
+          <p className="mt-1 text-[17px] leading-relaxed text-[#3D4F63]">
+            CHERVATHUR, Peringeth House, Behind Shiva Temple, Vadakumbad,
+            Cheruvathur, Kovval, Kasargod, Pin Code 671313
+          </p>
+        </div>
       </div>
     </LegalPageShell>
   );

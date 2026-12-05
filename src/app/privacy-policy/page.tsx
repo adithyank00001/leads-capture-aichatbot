@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
         arising from your interaction with the digital products storefront
         operated at growscalex.com (including without limitation product listing
         pages, checkout initiation flows, payment-confirmation surfaces, and
-        and ancillary support channels). By accessing the storefront or
+        ancillary support channels). By accessing the storefront or
         completing a transaction for digitally delivered products and
         downloadable digital goods, you acknowledge that you have read this
         instrument and consent to the processing described herein to the maximum
