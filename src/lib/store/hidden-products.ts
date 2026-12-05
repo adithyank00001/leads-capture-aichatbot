@@ -10,6 +10,7 @@ export const HIDDEN_STORE_PRODUCT_SLUGS: readonly string[] = [
   "business-and-real-estate-owner-db",
   "real-estate-leads",
   "usa-leads",
+  "usa-b2b-leads",
 ];
 
 const HIDDEN_STORE_PRODUCT_SET = new Set<string>(HIDDEN_STORE_PRODUCT_SLUGS);

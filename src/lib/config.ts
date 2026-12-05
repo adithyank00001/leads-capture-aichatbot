@@ -4,7 +4,7 @@
  */
 export const publicConfig = {
   appName: "growscaleX",
-  productTagline: "Digital B2B directories and growth tools with instant download",
+  productTagline: "Digital growth tools and business templates with instant download",
   apiVersion: "v1",
   defaultBotId: process.env.NEXT_PUBLIC_DEFAULT_BOT_ID ?? "test-business-1",
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",

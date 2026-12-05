@@ -4,8 +4,12 @@ import { BadgeCheck } from "lucide-react";
 import { BrandLogo } from "@/components/marketing/brand-logo";
 import { ShopProductCard } from "@/components/store/shop-product-card";
 import { shopCatalog } from "@/lib/store/catalog";
+import { isStoreProductHidden } from "@/lib/store/hidden-products";
 
 export function ShopHomePage() {
+  const directoriesHidden =
+    isStoreProductHidden("usa-leads") && isStoreProductHidden("usa-b2b-leads");
+
   return (
     <div className="store-root shop-home min-h-full">
       <header className="store-header">
@@ -34,7 +38,9 @@ export function ShopHomePage() {
             <div className="shop-hero-copy">
               <p className="store-eyebrow">Digital products store</p>
               <h1 className="shop-hero-title">
-                Premium B2B directories & growth tools
+                {directoriesHidden
+                  ? "Digital growth tools & business templates"
+                  : "Premium B2B directories & growth tools"}
               </h1>
               <p className="shop-hero-subtitle">
                 High quality. High Accuracy. Affordable price
