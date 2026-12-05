@@ -96,6 +96,10 @@ export function ShopHomePage() {
               Contact
             </Link>
           </nav>
+          <p className="text-xs text-[var(--store-muted)]">
+            © 2026 GrowScaleX. Operated by Adithyan K (Proprietor). All rights
+            reserved.
+          </p>
         </div>
       </footer>
     </div>

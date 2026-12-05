@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { BrandLogo } from "@/components/marketing/brand-logo";
-import { publicConfig } from "@/lib/config";
 
 const LEGAL_NAV = [
   { href: "/privacy-policy", label: "Privacy" },
@@ -68,7 +67,8 @@ export function LegalPageShell({
             </Link>
           </p>
           <p className="text-[13px] text-[#8B9AAB]">
-            © {new Date().getFullYear()} {publicConfig.appName}. All rights reserved.
+            © 2026 GrowScaleX. Operated by Adithyan K (Proprietor). All rights
+            reserved.
           </p>
         </div>
       </footer>
