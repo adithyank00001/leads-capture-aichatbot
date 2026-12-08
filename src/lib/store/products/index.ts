@@ -81,7 +81,7 @@ export function isGrowscaleProductSlug(slug: string | null | undefined): boolean
  * Set to a positive number (e.g. 1) to temporarily override ALL store products
  * to that INR price for testing. Set back to null to restore per-product prices.
  */
-const ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR: number | null = 1;
+const ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR: number | null = null;
 
 /**
  * NEXT_PUBLIC_STORE_PRICE_INR overrides the price of the live ads product ONLY.
