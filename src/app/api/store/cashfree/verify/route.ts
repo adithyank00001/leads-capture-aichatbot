@@ -48,6 +48,7 @@ export async function POST(request: Request) {
         fbc: clientFbc ?? liveFromReq.fbc,
         clientIp: liveFromReq.clientIp,
         userAgent: liveFromReq.userAgent,
+        ...(liveFromReq.visitorId ? { visitorId: liveFromReq.visitorId } : {}),
       },
     });
 

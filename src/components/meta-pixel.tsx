@@ -4,7 +4,7 @@ import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 
-import { FB_PIXEL_ID } from "@/lib/fbpixel";
+import { FB_PIXEL_ID, setPixelUserData } from "@/lib/fbpixel";
 import { forwardCapiEvent, trackPageView } from "@/lib/meta/browser-track";
 import { ensureBrowserFbcCookie } from "@/lib/meta/fbc";
 import {
@@ -12,6 +12,7 @@ import {
   getMetaPageViewKey,
   isPublicMetaPagePath,
 } from "@/lib/meta/public-pages";
+import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 
 declare global {
   interface Window {
@@ -74,13 +75,17 @@ function PixelTracker() {
       lastKeyRef.current = key;
       if (!boot.capiPageViewSent && boot.initialPageViewEventId) {
         boot.capiPageViewSent = true;
+        const visitorId = getOrCreateBrowserMetaVisitorId();
+        if (visitorId) {
+          setPixelUserData({ external_id: visitorId });
+        }
         const contentName = getMetaPageContentName(pathname);
         forwardCapiEvent(
           "PageView",
           boot.initialPageViewEventId,
           contentName ? { content_name: contentName } : {},
           undefined,
-          undefined,
+          visitorId ? { visitorId } : undefined,
           boot.testEventCode,
         );
       }

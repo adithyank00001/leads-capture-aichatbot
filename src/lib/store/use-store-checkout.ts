@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { StoreCustomerContact } from "@/components/store/store-contact-modal";
 import { trackStoreInitiateCheckout } from "@/lib/meta/store-track";
 import { readBrowserMetaClickIds } from "@/lib/meta/fbc";
+import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 import {
   loadCashfreeCheckout,
   openCashfreeModalCheckout,
@@ -187,6 +188,7 @@ export function useStoreCheckout({
   async function startCashfreeCheckout(contact: StoreCustomerContact) {
     const scriptReady = loadCashfreeCheckout();
     const clickIds = readBrowserMetaClickIds();
+    const visitorId = getOrCreateBrowserMetaVisitorId();
 
     const res = await fetch("/api/store/cashfree/order", {
       method: "POST",
@@ -201,6 +203,7 @@ export function useStoreCheckout({
           typeof window !== "undefined" ? window.location.href : undefined,
         ...(clickIds.fbp ? { fbp: clickIds.fbp } : {}),
         ...(clickIds.fbc ? { fbc: clickIds.fbc } : {}),
+        ...(visitorId ? { visitorId } : {}),
       }),
       cache: "no-store",
     });

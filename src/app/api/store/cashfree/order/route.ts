@@ -6,6 +6,7 @@ import {
   metaAttributionToMetadata,
 } from "@/lib/meta/attribution";
 import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
+import { isValidMetaVisitorId } from "@/lib/meta/visitor-id";
 import {
   CASHFREE_FALLBACK_PHONE,
   createCashfreeOrder,
@@ -28,6 +29,7 @@ type OrderBody = {
   eventSourceUrl?: string;
   fbp?: string;
   fbc?: string;
+  visitorId?: string;
 };
 
 function computeUnitPrice(
@@ -133,11 +135,19 @@ export async function POST(request: Request) {
       typeof body.fbc === "string" && isValidFbc(body.fbc.trim())
         ? body.fbc.trim()
         : undefined;
+    const clientVisitorId =
+      typeof body.visitorId === "string" &&
+      isValidMetaVisitorId(body.visitorId.trim())
+        ? body.visitorId.trim()
+        : undefined;
     const attribution = {
       fbp: clientFbp ?? attributionFromRequest.fbp,
       fbc: clientFbc ?? attributionFromRequest.fbc,
       clientIp: attributionFromRequest.clientIp,
       userAgent: attributionFromRequest.userAgent,
+      ...(clientVisitorId ?? attributionFromRequest.visitorId
+        ? { visitorId: clientVisitorId ?? attributionFromRequest.visitorId }
+        : {}),
     };
     const metaNotes = metaAttributionToMetadata(attribution);
 
@@ -170,7 +180,6 @@ export async function POST(request: Request) {
           ...(customerName ? { customer_name: customerName } : {}),
         },
         ...(orderMeta ? { orderMeta } : {}),
-        orderNote: `GrowscaleX - ${cleanTitle}`.slice(0, 200),
         orderTags: {
           store: "growscale",
           product_slug: product.slug.slice(0, 100),

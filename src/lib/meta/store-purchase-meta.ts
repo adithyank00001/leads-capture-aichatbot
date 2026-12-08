@@ -3,6 +3,7 @@ import type { MetaCustomerInfo } from "@/lib/meta/user-data";
 type StorePurchaseMetaInput = {
   paymentId: string;
   orderId?: string | null;
+  visitorId?: string | null;
   email?: string | null;
   phone?: string | null;
   fullName?: string | null;
@@ -15,12 +16,12 @@ type StorePurchaseMetaInput = {
 
 /**
  * Max useful Meta customer match fields from what we already have
- * (Razorpay + India store). No invented city/state/zip.
+ * (Cashfree/Razorpay + India store). No invented city/state/zip.
  */
 export function buildStorePurchaseCustomer(
   input: StorePurchaseMetaInput,
 ): MetaCustomerInfo {
-  const externalIds = [input.paymentId, input.orderId]
+  const externalIds = [input.paymentId, input.orderId, input.visitorId]
     .map((id) => (typeof id === "string" ? id.trim() : ""))
     .filter(Boolean);
 

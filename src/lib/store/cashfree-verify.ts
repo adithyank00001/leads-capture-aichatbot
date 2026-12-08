@@ -161,11 +161,14 @@ export async function verifyAndFulfillCashfreeOrder(input: {
   const storedAttribution = metaAttributionFromMetadata(
     getMetaAttributionFromPurchase(purchase),
   );
+  const visitorId =
+    storedAttribution.visitorId ?? input.liveAttribution?.visitorId;
   const attribution: MetaAttribution = {
     fbp: input.liveAttribution?.fbp ?? storedAttribution.fbp,
     fbc: input.liveAttribution?.fbc ?? storedAttribution.fbc,
     clientIp: input.liveAttribution?.clientIp ?? storedAttribution.clientIp,
     userAgent: input.liveAttribution?.userAgent ?? storedAttribution.userAgent,
+    ...(visitorId ? { visitorId } : {}),
   };
 
   const redirectUrl = `/store/success?token=${encodeURIComponent(purchase.download_token ?? "")}&payment_id=${encodeURIComponent(paymentId)}`;
@@ -206,6 +209,7 @@ export async function dispatchCashfreePostPaymentEffects(input: {
   const metaInput = {
     paymentId: input.paymentId,
     orderId: input.orderId,
+    visitorId: input.attribution.visitorId,
     email: input.email,
     phone: input.phone,
     fullName: input.fullName,

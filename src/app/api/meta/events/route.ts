@@ -8,6 +8,7 @@ import {
 } from "@/lib/meta/capi";
 import { getMetaAttributionFromRequest } from "@/lib/meta/attribution";
 import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
+import { isValidMetaVisitorId } from "@/lib/meta/visitor-id";
 import { assertMetaEventsRateLimits } from "@/lib/rate-limit";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -23,6 +24,8 @@ type MetaEventsBody = {
   email?: unknown;
   /** Guest checkout phone (store). Optional — improves CAPI match quality. */
   phone?: unknown;
+  /** First-party anonymous visitor ID for Meta external_id matching. */
+  visitorId?: unknown;
   /** Browser _fbp / _fbc — preferred when Cookie header is incomplete. */
   fbp?: unknown;
   fbc?: unknown;
@@ -59,6 +62,29 @@ function parseClientFbc(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const trimmed = raw.trim();
   return isValidFbc(trimmed) ? trimmed : undefined;
+}
+
+function parseVisitorId(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  return isValidMetaVisitorId(trimmed) ? trimmed : undefined;
+}
+
+function shouldAttachIndiaCountry(
+  eventSourceUrl: string,
+  customData?: Record<string, unknown>,
+): boolean {
+  const currency =
+    typeof customData?.currency === "string"
+      ? customData.currency.trim().toUpperCase()
+      : "";
+  if (currency === "INR") return true;
+  try {
+    const pathname = new URL(eventSourceUrl).pathname;
+    return pathname === "/" || pathname.startsWith("/store");
+  } catch {
+    return false;
+  }
 }
 
 function isClientForwardableEvent(
@@ -169,6 +195,7 @@ export async function POST(request: Request) {
     });
     const clientFbp = parseClientFbp(body.fbp);
     const clientFbc = parseClientFbc(body.fbc);
+    const visitorId = parseVisitorId(body.visitorId) ?? fromCookies.visitorId;
 
     // Prefer explicit browser click ids (more reliable than Cookie header alone).
     const attribution = {
@@ -176,16 +203,31 @@ export async function POST(request: Request) {
       fbc: clientFbc ?? fromCookies.fbc,
       clientIp: fromCookies.clientIp,
       userAgent: fromCookies.userAgent,
+      ...(visitorId ? { visitorId } : {}),
     };
 
     const testEventCode = parseTestEventCode(body.testEventCode);
+    const includeIndiaCountry = shouldAttachIndiaCountry(
+      eventSourceUrl,
+      customData,
+    );
+
+    const customer =
+      email || phone || visitorId || includeIndiaCountry
+        ? {
+            ...(email ? { email } : {}),
+            ...(phone ? { phone } : {}),
+            ...(includeIndiaCountry ? { country: "in" } : {}),
+            ...(visitorId ? { externalIds: [visitorId] } : {}),
+          }
+        : undefined;
 
     await sendCapiEvent({
       eventName,
       eventId,
       eventSourceUrl,
       email,
-      ...(phone ? { customer: { email, phone, country: "in" } } : {}),
+      ...(customer ? { customer } : {}),
       attribution,
       customData,
       testEventCode,

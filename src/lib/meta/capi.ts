@@ -248,10 +248,26 @@ export async function sendPurchaseEventFromPageRequest(input: {
     eventSourceUrl: input.eventSourceUrl,
   });
 
+  const mergedExternalIds = [
+    ...(input.customer?.externalIds ?? []),
+    ...(attribution.visitorId ? [attribution.visitorId] : []),
+  ].filter(Boolean);
+
+  const customer = input.customer
+    ? {
+        ...input.customer,
+        ...(mergedExternalIds.length > 0
+          ? { externalIds: Array.from(new Set(mergedExternalIds)) }
+          : {}),
+      }
+    : attribution.visitorId
+      ? { externalIds: [attribution.visitorId] }
+      : null;
+
   await sendPurchaseEvent({
     paymentId,
     email: input.email,
-    customer: input.customer,
+    customer,
     attribution,
     eventSourceUrl: input.eventSourceUrl,
     customData: input.customData,

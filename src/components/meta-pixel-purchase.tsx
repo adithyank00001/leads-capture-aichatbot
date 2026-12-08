@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { publicConfig } from "@/lib/config";
 import { setPixelUserData, track } from "@/lib/fbpixel";
 import { ensureBrowserFbcCookie } from "@/lib/meta/fbc";
+import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 
 const PURCHASE_TRACK_KEY = "leady_meta_pixel_purchase";
 
@@ -71,8 +72,14 @@ export function MetaPixelPurchase({
     const itemPrice = quantity > 0 ? purchaseValue / quantity : purchaseValue;
     const ids = contentIds?.length ? contentIds : undefined;
     const { fn, ln } = splitName(fullName);
-    const externalIds = [trimmedEventId, orderId?.trim()]
-      .filter((id): id is string => Boolean(id));
+    const visitorId = getOrCreateBrowserMetaVisitorId();
+    const externalIds = Array.from(
+      new Set(
+        [trimmedEventId, orderId?.trim(), visitorId].filter(
+          (id): id is string => Boolean(id),
+        ),
+      ),
+    );
 
     if (email || phone || fn || ln || externalIds.length > 0) {
       setPixelUserData({

@@ -1,6 +1,10 @@
 import "server-only";
 
 import { isValidFbc, normalizeFbcCookieValue, resolveFbc } from "@/lib/meta/fbc";
+import {
+  isValidMetaVisitorId,
+  META_VISITOR_COOKIE,
+} from "@/lib/meta/visitor-id";
 
 /** Dodo metadata values max 500 chars. */
 export const META_ATTR_MAX_VALUE_LEN = 500;
@@ -10,6 +14,7 @@ export const META_ATTR_KEYS = {
   fbc: "meta_fbc",
   clientIp: "meta_cip",
   userAgent: "meta_ua",
+  visitorId: "meta_vid",
 } as const;
 
 export type MetaAttribution = {
@@ -17,6 +22,7 @@ export type MetaAttribution = {
   fbc?: string;
   clientIp?: string;
   userAgent?: string;
+  visitorId?: string;
 };
 
 export type MetaAttributionOptions = {
@@ -150,6 +156,10 @@ export function getMetaAttributionFromRequest(
   const cookieHeader = request.headers.get("cookie");
   const fbp = parseCookieValue(cookieHeader, "_fbp");
   const cookieFbc = parseCookieValue(cookieHeader, "_fbc");
+  const rawVisitorId = parseCookieValue(cookieHeader, META_VISITOR_COOKIE);
+  const visitorId = isValidMetaVisitorId(rawVisitorId)
+    ? rawVisitorId
+    : undefined;
   const clientIp = getClientIpFromHeaders(request.headers);
   const userAgent = request.headers.get("user-agent")?.trim() || undefined;
 
@@ -164,6 +174,7 @@ export function getMetaAttributionFromRequest(
     ...(fbc ? { fbc } : {}),
     ...(clientIp ? { clientIp: truncateMetaValue(clientIp) } : {}),
     ...(userAgent ? { userAgent: truncateMetaValue(userAgent) } : {}),
+    ...(visitorId ? { visitorId } : {}),
   };
 }
 
@@ -187,6 +198,9 @@ export function metaAttributionToMetadata(
     metadata[META_ATTR_KEYS.userAgent] = truncateMetaValue(
       attribution.userAgent,
     );
+  }
+  if (attribution.visitorId && isValidMetaVisitorId(attribution.visitorId)) {
+    metadata[META_ATTR_KEYS.visitorId] = attribution.visitorId;
   }
 
   return metadata;
@@ -212,11 +226,13 @@ export function metaAttributionFromMetadata(
   const fbc = readMetadataString(metadata, META_ATTR_KEYS.fbc);
   const clientIp = readMetadataString(metadata, META_ATTR_KEYS.clientIp);
   const userAgent = readMetadataString(metadata, META_ATTR_KEYS.userAgent);
+  const visitorId = readMetadataString(metadata, META_ATTR_KEYS.visitorId);
 
   return {
     ...(fbp ? { fbp } : {}),
     ...(fbc && isValidFbc(fbc) ? { fbc } : {}),
     ...(clientIp ? { clientIp } : {}),
     ...(userAgent ? { userAgent } : {}),
+    ...(visitorId && isValidMetaVisitorId(visitorId) ? { visitorId } : {}),
   };
 }
