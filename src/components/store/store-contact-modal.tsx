@@ -264,7 +264,9 @@ function StoreContactModalContent({
               busy={busy}
               pulse={!busy}
             >
-              {busy ? "Opening Cashfree…" : `Continue to Pay ${formattedTotal}`}
+              {busy
+                ? "Opening Cashfree…"
+                : `Download Database Instantly ${formattedTotal}`}
             </StoreBuyCtaButton>
           </div>
 
