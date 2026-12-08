@@ -13,7 +13,8 @@ const BUTTON_CLASS =
 
 type StoreBuyCtaButtonProps = {
   children: ReactNode;
-  onClick: () => void;
+  onClick?: () => void;
+  type?: "button" | "submit";
   disabled?: boolean;
   busy?: boolean;
   /** Extra classes on the inner button (e.g. min-height for sticky). */
@@ -27,6 +28,7 @@ type StoreBuyCtaButtonProps = {
 export function StoreBuyCtaButton({
   children,
   onClick,
+  type = "button",
   disabled = false,
   busy = false,
   buttonClassName,
@@ -36,7 +38,7 @@ export function StoreBuyCtaButton({
   return (
     <div className={cn(WRAPPER_CLASS, pulse && "store-pulse-wrapper", className)}>
       <button
-        type="button"
+        type={type}
         onClick={onClick}
         disabled={disabled}
         aria-busy={busy}

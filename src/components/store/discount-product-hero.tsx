@@ -17,28 +17,18 @@ import { CashfreeLogo } from "@/components/store/cashfree-logo";
 import { ProductImage } from "@/components/store/product-image";
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreBuyCtaButton } from "@/components/store/store-buy-cta-button";
+import { StoreContactModal } from "@/components/store/store-contact-modal";
+import { trackStoreViewContent } from "@/lib/meta/store-track";
 import {
-  trackStoreInitiateCheckout,
-  trackStoreViewContent,
-} from "@/lib/meta/store-track";
-import { readBrowserMetaClickIds } from "@/lib/meta/fbc";
-import {
-  loadRazorpayCheckout,
-  openRazorpayCheckout,
-  prefetchRazorpayCheckout,
-  type RazorpaySuccessResponse,
-} from "@/lib/store/load-razorpay";
-import {
-  ENABLE_STORE_CHECKOUT,
   SHOW_STORE_BONUSES,
   SHOW_STORE_GST_INCLUDED,
   SHOW_STORE_OFFER_TIMER,
   SHOW_STORE_REVIEWS,
   SHOW_STORE_SOCIAL_PROOF_TAG,
-  STORE_CHECKOUT_DISABLED_MESSAGE,
   formatMoney,
   formatReviewCount,
 } from "@/lib/store/product-format";
+import { useStoreCheckout } from "@/lib/store/use-store-checkout";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
 import type { StoreProductConfig } from "@/lib/store/product-content";
 import { cn } from "@/lib/utils";
@@ -370,9 +360,6 @@ export function DiscountProductHero({ product }: Props) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [selections, setSelections] = useState(product.defaultSelections);
-  const [startingCheckout, setStartingCheckout] = useState(false);
-  const [payError, setPayError] = useState<string | null>(null);
-  const checkoutLock = useRef(false);
 
   const unitPrice = useMemo(() => {
     let total = product.price;
@@ -385,6 +372,13 @@ export function DiscountProductHero({ product }: Props) {
   }, [product.options, product.price, selections]);
 
   const lineTotal = unitPrice * quantity;
+  const { startingCheckout, payError, handleBuy, contactModalProps } =
+    useStoreCheckout({
+      product,
+      quantity,
+      selections,
+      lineTotal,
+    });
   const buyLabel = product.buyButtonLabel;
   const buyButtonText = startingCheckout ? "Opening checkout…" : buyLabel;
 
@@ -401,199 +395,8 @@ export function DiscountProductHero({ product }: Props) {
     });
   }, [product.contentId, product.currency, product.price, product.title]);
 
-  /** After first paint: warm Checkout.js + order API (never on mount). */
-  useEffect(() => {
-    let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: number | undefined;
-
-    const win = window as Window & {
-      requestIdleCallback?: (
-        callback: IdleRequestCallback,
-        options?: IdleRequestOptions,
-      ) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-
-    const runWarmup = () => {
-      if (cancelled || !ENABLE_STORE_CHECKOUT) return;
-      prefetchRazorpayCheckout();
-      void fetch("/api/store/razorpay/order", {
-        method: "GET",
-        cache: "no-store",
-      }).catch(() => undefined);
-    };
-
-    const scheduleIdle = () => {
-      if (cancelled) return;
-      if (typeof win.requestIdleCallback === "function") {
-        idleId = win.requestIdleCallback(() => runWarmup(), { timeout: 2500 });
-      } else {
-        timeoutId = window.setTimeout(runWarmup, 2000);
-      }
-    };
-
-    if (document.readyState === "complete") {
-      scheduleIdle();
-    } else {
-      const onLoad = () => scheduleIdle();
-      window.addEventListener("load", onLoad, { once: true });
-      return () => {
-        cancelled = true;
-        window.removeEventListener("load", onLoad);
-        if (idleId != null) win.cancelIdleCallback?.(idleId);
-        if (timeoutId != null) window.clearTimeout(timeoutId);
-      };
-    }
-
-    return () => {
-      cancelled = true;
-      if (idleId != null) win.cancelIdleCallback?.(idleId);
-      if (timeoutId != null) window.clearTimeout(timeoutId);
-    };
-  }, []);
-
-  useEffect(() => {
-    function onPageShow() {
-      checkoutLock.current = false;
-      setStartingCheckout(false);
-    }
-
-    window.addEventListener("pageshow", onPageShow);
-    return () => {
-      window.removeEventListener("pageshow", onPageShow);
-    };
-  }, []);
-
   function selectOption(optionId: string, value: string) {
     setSelections((prev) => ({ ...prev, [optionId]: value }));
-  }
-
-  function resetCheckoutUi() {
-    checkoutLock.current = false;
-    setStartingCheckout(false);
-  }
-
-  async function verifyAndRedirect(response: RazorpaySuccessResponse) {
-    const clickIds = readBrowserMetaClickIds();
-    const res = await fetch("/api/store/razorpay/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        razorpay_order_id: response.razorpay_order_id,
-        razorpay_payment_id: response.razorpay_payment_id,
-        razorpay_signature: response.razorpay_signature,
-        ...(clickIds.fbp ? { fbp: clickIds.fbp } : {}),
-        ...(clickIds.fbc ? { fbc: clickIds.fbc } : {}),
-      }),
-      cache: "no-store",
-    });
-    const data = (await res.json()) as {
-      ok?: boolean;
-      redirectUrl?: string;
-      error?: { message?: string };
-    };
-
-    if (!res.ok || !data.ok || !data.redirectUrl) {
-      throw new Error(data.error?.message ?? "Could not verify payment.");
-    }
-
-    window.location.assign(data.redirectUrl);
-  }
-
-  /**
-   * Buy CTA: InitiateCheckout with available details, then open Razorpay.
-   * Razorpay asks for email + phone on its checkout screen.
-   */
-  async function handleBuy() {
-    if (!ENABLE_STORE_CHECKOUT) {
-      setPayError(STORE_CHECKOUT_DISABLED_MESSAGE);
-      return;
-    }
-    if (checkoutLock.current || startingCheckout) return;
-
-    checkoutLock.current = true;
-    setPayError(null);
-    setStartingCheckout(true);
-
-    trackStoreInitiateCheckout({
-      value: lineTotal,
-      currency: product.currency,
-      quantity,
-      contentName: product.title,
-      contentIds: [product.contentId],
-    });
-
-    try {
-      // Start script download in parallel with order create (often already warm).
-      const scriptReady = loadRazorpayCheckout();
-
-      const clickIds = readBrowserMetaClickIds();
-      const res = await fetch("/api/store/razorpay/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          slug: product.slug,
-          quantity,
-          selections,
-          eventSourceUrl:
-            typeof window !== "undefined" ? window.location.href : undefined,
-          ...(clickIds.fbp ? { fbp: clickIds.fbp } : {}),
-          ...(clickIds.fbc ? { fbc: clickIds.fbc } : {}),
-        }),
-        cache: "no-store",
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        orderId?: string;
-        amount?: number;
-        currency?: string;
-        keyId?: string;
-        productName?: string;
-        error?: { message?: string };
-      };
-
-      if (
-        !res.ok ||
-        !data.ok ||
-        !data.orderId ||
-        !data.keyId ||
-        data.amount == null
-      ) {
-        throw new Error(data.error?.message ?? "Could not start checkout.");
-      }
-
-      await scriptReady;
-
-      await openRazorpayCheckout({
-        key: data.keyId,
-        amount: data.amount,
-        currency: data.currency ?? "INR",
-        name: data.productName ?? product.brandName,
-        order_id: data.orderId,
-        // No email/phone prefill — Razorpay collects both on checkout.
-        handler: (response) => {
-          void verifyAndRedirect(response).catch((error) => {
-            setPayError(
-              error instanceof Error
-                ? error.message
-                : "Payment received but verification failed. Contact support.",
-            );
-            resetCheckoutUi();
-          });
-        },
-        modal: {
-          ondismiss: () => {
-            resetCheckoutUi();
-          },
-        },
-      });
-    } catch (error) {
-      setPayError(
-        error instanceof Error ? error.message : "Could not start payment.",
-      );
-      resetCheckoutUi();
-    }
   }
 
   return (
@@ -989,6 +792,8 @@ export function DiscountProductHero({ product }: Props) {
           onClose={() => setZoomOpen(false)}
         />
       ) : null}
+
+      <StoreContactModal {...contactModalProps} />
     </>
   );
 }

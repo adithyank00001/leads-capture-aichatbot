@@ -7,6 +7,10 @@ import {
 import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
 import { isValidStoreEmail, normalizeStoreEmail } from "@/lib/store/email";
 import type { StoreProductConfig } from "@/lib/store/product-content";
+import {
+  ENABLE_STORE_CHECKOUT,
+  STORE_PAYMENT_GATEWAY,
+} from "@/lib/store/product-format";
 import { getStoreProductBySlug, storeProduct } from "@/lib/store/products";
 import { createStorePurchase } from "@/lib/store/purchases";
 import { getRazorpayClient, getRazorpayKeyId } from "@/lib/store/razorpay";
@@ -38,6 +42,12 @@ function computeUnitPrice(
 }
 
 export async function GET() {
+  if (!ENABLE_STORE_CHECKOUT || STORE_PAYMENT_GATEWAY !== "razorpay") {
+    return NextResponse.json(
+      { ok: false, error: { message: "Razorpay checkout is disconnected." } },
+      { status: 503 },
+    );
+  }
   try {
     getRazorpayKeyId();
     return NextResponse.json({ ok: true });
@@ -56,6 +66,12 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!ENABLE_STORE_CHECKOUT || STORE_PAYMENT_GATEWAY !== "razorpay") {
+    return NextResponse.json(
+      { ok: false, error: { message: "Razorpay checkout is disconnected." } },
+      { status: 503 },
+    );
+  }
   try {
     const body = (await request.json()) as OrderBody;
     const requestedSlug = typeof body.slug === "string" ? body.slug.trim() : "";

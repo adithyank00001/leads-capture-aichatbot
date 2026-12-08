@@ -55,6 +55,7 @@ function resolvePathnameForPageView(eventSourceUrl?: string): string {
  */
 export type BrowserTrackUserData = {
   email?: string | null;
+  phone?: string | null;
 };
 
 export function forwardCapiEvent(
@@ -72,6 +73,7 @@ export function forwardCapiEvent(
 
   const sourceUrl = eventSourceUrl?.trim() || currentPageUrl();
   const email = userData?.email?.trim().toLowerCase() || null;
+  const phone = userData?.phone?.trim() || null;
   const testCode = testEventCode?.trim() || getBrowserTestEventCode();
 
   let clickIds: { fbp?: string; fbc?: string } = {};
@@ -90,6 +92,7 @@ export function forwardCapiEvent(
       ...(testCode ? { testEventCode: testCode } : {}),
       ...(Object.keys(params).length > 0 ? { customData: params } : {}),
       ...(email ? { email } : {}),
+      ...(phone ? { phone } : {}),
       ...(clickIds.fbp ? { fbp: clickIds.fbp } : {}),
       ...(clickIds.fbc ? { fbc: clickIds.fbc } : {}),
     });

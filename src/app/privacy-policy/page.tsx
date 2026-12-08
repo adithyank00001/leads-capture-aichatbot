@@ -169,6 +169,14 @@ export default function PrivacyPolicyPage() {
           the storefront after posting constitutes acceptance of the updated
           text.
         </LegalP>
+        <div className="rounded-lg border border-[#D8E2EC] bg-[#F7FAFC] px-4 py-4 sm:px-5">
+          <p className="text-sm font-medium text-[var(--landing-navy)]">
+            Operating Address
+          </p>
+          <p className="mt-1 text-[17px] leading-relaxed text-[#3D4F63]">
+            Chervathur, Kovval, Kasargod, Pin Code 671313
+          </p>
+        </div>
       </LegalSection>
     </LegalPageShell>
   );

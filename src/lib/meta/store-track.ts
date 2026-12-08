@@ -59,9 +59,8 @@ export function trackStoreViewContent(input?: {
 }
 
 /**
- * InitiateCheckout — fire when buyer clicks Download / buy CTA.
- * Sends product + money + cookies/IP via Pixel + CAPI.
- * Email/phone come later from Razorpay on Purchase (stronger match).
+ * InitiateCheckout — fire when buyer submits checkout details or clicks Buy.
+ * Sends product + money + cookies/IP + email/phone (when available) via Pixel + CAPI.
  */
 export function trackStoreInitiateCheckout(input: {
   value: number;
@@ -69,12 +68,17 @@ export function trackStoreInitiateCheckout(input: {
   quantity?: number;
   contentName?: string;
   contentIds?: string[];
-  /** Optional — only if already known before Razorpay. */
   email?: string | null;
+  phone?: string | null;
 }): void {
   const email = input.email ? normalizeStoreEmail(input.email) : "";
-  if (email) {
-    setPixelUserData({ em: email });
+  const phone = input.phone?.trim() || "";
+  if (email || phone) {
+    setPixelUserData({
+      ...(email ? { em: email } : {}),
+      ...(phone ? { ph: phone } : {}),
+      country: "in",
+    });
   }
 
   const payload = storeContentPayload({
@@ -84,6 +88,14 @@ export function trackStoreInitiateCheckout(input: {
     contentIds: input.contentIds,
   });
 
+  const userData =
+    email || phone
+      ? {
+          ...(email ? { email } : {}),
+          ...(phone ? { phone } : {}),
+        }
+      : undefined;
+
   trackPixelAndCapi(
     "InitiateCheckout",
     {
@@ -91,7 +103,7 @@ export function trackStoreInitiateCheckout(input: {
       currency: input.currency ?? "INR",
     },
     undefined,
-    email ? { email } : undefined,
+    userData,
   );
 }
 

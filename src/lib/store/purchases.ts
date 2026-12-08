@@ -76,12 +76,18 @@ export async function createStorePurchase(input: {
   selections: Record<string, string>;
   razorpayOrderId: string;
   customerEmail?: string | null;
+  customerPhone?: string | null;
+  customerName?: string | null;
+  gateway?: "razorpay" | "cashfree";
   /** Meta click/browser ids stored for webhook Purchase matching. */
   metaAttribution?: Record<string, string> | null;
 }) {
   const selectionsPayload: Record<string, unknown> = {
     ...input.selections,
   };
+  if (input.gateway) {
+    selectionsPayload.__gateway = input.gateway;
+  }
   if (input.metaAttribution && Object.keys(input.metaAttribution).length > 0) {
     selectionsPayload.__meta_attribution = input.metaAttribution;
   }
@@ -96,6 +102,8 @@ export async function createStorePurchase(input: {
       quantity: input.quantity,
       selections: selectionsPayload,
       customer_email: input.customerEmail?.trim() || null,
+      customer_phone: input.customerPhone?.trim() || null,
+      customer_name: input.customerName?.trim() || null,
       razorpay_order_id: input.razorpayOrderId,
       status: "created",
     })

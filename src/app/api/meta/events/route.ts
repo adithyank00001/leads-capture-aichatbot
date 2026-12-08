@@ -21,6 +21,8 @@ type MetaEventsBody = {
   testEventCode?: unknown;
   /** Guest checkout email (store). Optional — improves CAPI match quality. */
   email?: unknown;
+  /** Guest checkout phone (store). Optional — improves CAPI match quality. */
+  phone?: unknown;
   /** Browser _fbp / _fbc — preferred when Cookie header is incomplete. */
   fbp?: unknown;
   fbc?: unknown;
@@ -38,6 +40,13 @@ function parseGuestEmail(raw: unknown): string | null {
   if (!email || email.length > 254) return null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   return email;
+}
+
+function parseGuestPhone(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) return null;
+  return raw.trim();
 }
 
 function parseClientFbp(raw: unknown): string | undefined {
@@ -135,6 +144,7 @@ export async function POST(request: Request) {
     }
 
     const guestEmail = parseGuestEmail(body.email);
+    const guestPhone = parseGuestPhone(body.phone);
 
     let authEmail: string | null = null;
     try {
@@ -152,6 +162,7 @@ export async function POST(request: Request) {
     const isPublicBrowsingEvent =
       eventName === "PageView" || eventName === "ViewContent";
     const email = isPublicBrowsingEvent ? guestEmail : (guestEmail ?? authEmail);
+    const phone = isPublicBrowsingEvent ? null : guestPhone;
 
     const fromCookies = getMetaAttributionFromRequest(request, {
       eventSourceUrl,
@@ -174,6 +185,7 @@ export async function POST(request: Request) {
       eventId,
       eventSourceUrl,
       email,
+      ...(phone ? { customer: { email, phone, country: "in" } } : {}),
       attribution,
       customData,
       testEventCode,

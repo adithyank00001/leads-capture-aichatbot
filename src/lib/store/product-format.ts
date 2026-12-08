@@ -10,10 +10,18 @@ export const SHOW_STORE_REVIEWS: boolean = false;
 export const SHOW_STORE_OFFER_TIMER: boolean = false;
 
 /**
- * Toggle to enable or disconnect the payment gateway checkout on storefront product pages.
- * When false, Razorpay scripts are not prefetched and Buy Now shows an error notice.
+ * Active payment gateway for storefront product checkout.
+ * Razorpay code remains in the codebase (disconnected when set to "cashfree").
  */
-export const ENABLE_STORE_CHECKOUT: boolean = false;
+export type StorePaymentGateway = "cashfree" | "razorpay";
+
+export const STORE_PAYMENT_GATEWAY: StorePaymentGateway = "cashfree";
+
+/**
+ * Toggle to enable or disconnect the payment gateway checkout on storefront product pages.
+ * When false, gateway scripts are not prefetched and Buy Now shows an error notice.
+ */
+export const ENABLE_STORE_CHECKOUT: boolean = true;
 
 /**
  * Error message shown when a visitor clicks Buy while checkout is disconnected.

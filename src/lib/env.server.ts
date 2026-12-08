@@ -66,6 +66,13 @@ export const serverEnv = {
   razorpayKeyId: readOptionalEnv("RAZORPAY_KEY_ID"),
   razorpayKeySecret: readOptionalEnv("RAZORPAY_KEY_SECRET"),
   razorpayWebhookSecret: readOptionalEnv("RAZORPAY_WEBHOOK_SECRET"),
+  cashfreeAppId: readOptionalEnv("CASHFREE_APP_ID"),
+  cashfreeSecretKey: readOptionalEnv("CASHFREE_SECRET_KEY"),
+  cashfreeEnvironment:
+    readOptionalEnv("CASHFREE_ENVIRONMENT")?.toLowerCase() === "production"
+      ? ("production" as const)
+      : ("sandbox" as const),
+  cashfreeWebhookSecret: readOptionalEnv("CASHFREE_WEBHOOK_SECRET"),
   /**
    * Optional store checkout price override (INR major units).
    * Prefer NEXT_PUBLIC_STORE_PRICE_INR so UI + order stay in sync.

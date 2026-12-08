@@ -14,10 +14,12 @@ const LEGAL_NAV = [
 export function LegalPageShell({
   title,
   updated,
+  hidePersonalName = false,
   children,
 }: {
   title: string;
   updated: string;
+  hidePersonalName?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -67,8 +69,9 @@ export function LegalPageShell({
             </Link>
           </p>
           <p className="text-[13px] text-[#8B9AAB]">
-            © 2026 GrowScaleX. Operated by Adithyan K (Proprietor). All rights
-            reserved.
+            {hidePersonalName
+              ? "© 2026 GrowScaleX. All rights reserved."
+              : "© 2026 GrowScaleX. Operated by Adithyan K (Proprietor). All rights reserved."}
           </p>
         </div>
       </footer>
