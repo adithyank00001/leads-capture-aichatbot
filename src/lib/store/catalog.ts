@@ -100,9 +100,16 @@ if (publishedIds.has("business-and-real-estate-owner-db")) {
   publishedIds.add("real-estate-leads");
 }
 
+const OUT_OF_STOCK_TEASER_IDS = new Set([
+  "whatsapp-scripts",
+  "crm-blueprint",
+]);
+
 export const shopCatalog: CatalogProduct[] = [
   ...publishedCards,
   ...teaserCards.filter(
-    (card) => !publishedIds.has(card.id) && !isStoreProductHidden(card.id),
+    (card) =>
+      !publishedIds.has(card.id) &&
+      (!isStoreProductHidden(card.id) || OUT_OF_STOCK_TEASER_IDS.has(card.id)),
   ),
 ];

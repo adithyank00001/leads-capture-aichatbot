@@ -21,7 +21,7 @@ export const whatsappScripts: StoreProductConfig = {
   },
   driveDownloadUrl: null,
 
-  price: 1, // Temporary ₹1 live test price (original: 149)
+  price: 149,
   compareAtPrice: 799,
   currency: "INR",
   currencySymbol: "₹",

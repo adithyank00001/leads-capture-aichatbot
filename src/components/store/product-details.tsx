@@ -6,7 +6,11 @@ import { ProductReviewFormLazy } from "@/components/store/product-review-form-la
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreFinalCtaBuyButton } from "@/components/store/store-buy-cta-button";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
-import { SHOW_STORE_BONUSES, SHOW_STORE_REVIEWS } from "@/lib/store/product-format";
+import {
+  SHOW_STORE_ABOUT_SECTION,
+  SHOW_STORE_BONUSES,
+  SHOW_STORE_REVIEWS,
+} from "@/lib/store/product-format";
 import type { StoreProductContent } from "@/lib/store/product-content";
 
 const DEFAULT_SUPPORT_FAQ = {
@@ -15,13 +19,20 @@ const DEFAULT_SUPPORT_FAQ = {
     "Yes, we are always here to help! You can reach out to us anytime at support@growscalex.com, and we will get back to you with a solution within 24 hours.",
 } as const;
 
+const NON_DATABASE_PRODUCT_SLUGS = new Set([
+  "whatsapp-scripts",
+  "crm-blueprint",
+]);
+
 export function ProductDetails({
   product,
   children,
 }: {
-  product: StoreProductContent;
+  product: StoreProductContent & { slug?: string };
   children?: ReactNode;
 }) {
+  const isDatabaseProduct =
+    !product.slug || !NON_DATABASE_PRODUCT_SLUGS.has(product.slug);
   const faqs = product.faqs.some(
     (faq) =>
       faq.question.trim().toLowerCase() ===
@@ -123,65 +134,67 @@ export function ProductDetails({
         </article>
       ) : null}
 
-      <article className="store-about">
-        <h2>About this product</h2>
-        {product.aboutHeadline?.trim() ? (
-          <p className="store-about-headline">{product.aboutHeadline.trim()}</p>
-        ) : null}
-        {product.description.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-        ))}
-        {product.useCasesHeadline?.trim() ? (
-          <h3 className="store-about-subheading">
-            {product.useCasesHeadline.trim()}
-          </h3>
-        ) : null}
-        {product.useCasesNote?.trim() ? (
-          <p className="store-about-note">{product.useCasesNote.trim()}</p>
-        ) : null}
-        {product.useCases.length > 0 ? (
-          <ul className="store-use-cases">
-            {product.useCases.map((useCase) => (
-              <li key={useCase.title}>
-                {useCase.icon ? (
-                  <span
-                    className="mt-0.5 text-base sm:text-lg leading-none shrink-0 select-none"
-                    aria-hidden="true"
-                  >
-                    {useCase.icon}
-                  </span>
-                ) : (
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--store-accent)]" />
-                )}
-                <div>
-                  <strong>{useCase.title}:</strong> {useCase.description}
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {product.goodFit ? (
-          <div className="store-good-fit-card">
-            <h3 className="store-good-fit-title">
-              <span aria-hidden="true">✅</span>
-              <span>{product.goodFit.headline}</span>
+      {SHOW_STORE_ABOUT_SECTION ? (
+        <article className="store-about">
+          <h2>About this product</h2>
+          {product.aboutHeadline?.trim() ? (
+            <p className="store-about-headline">{product.aboutHeadline.trim()}</p>
+          ) : null}
+          {product.description.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+          {product.useCasesHeadline?.trim() ? (
+            <h3 className="store-about-subheading">
+              {product.useCasesHeadline.trim()}
             </h3>
-            <ul className="store-good-fit-list">
-              {product.goodFit.points.map((point) => (
-                <li key={point}>
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-emerald-600"
-                    strokeWidth={2.5}
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
+          ) : null}
+          {product.useCasesNote?.trim() ? (
+            <p className="store-about-note">{product.useCasesNote.trim()}</p>
+          ) : null}
+          {product.useCases.length > 0 ? (
+            <ul className="store-use-cases">
+              {product.useCases.map((useCase) => (
+                <li key={useCase.title}>
+                  {useCase.icon ? (
+                    <span
+                      className="mt-0.5 text-base sm:text-lg leading-none shrink-0 select-none"
+                      aria-hidden="true"
+                    >
+                      {useCase.icon}
+                    </span>
+                  ) : (
+                    <Check className="mt-0.5 size-4 shrink-0 text-[var(--store-accent)]" />
+                  )}
+                  <div>
+                    <strong>{useCase.title}:</strong> {useCase.description}
+                  </div>
                 </li>
               ))}
             </ul>
-          </div>
-        ) : null}
-      </article>
+          ) : null}
+
+          {product.goodFit ? (
+            <div className="store-good-fit-card">
+              <h3 className="store-good-fit-title">
+                <span aria-hidden="true">✅</span>
+                <span>{product.goodFit.headline}</span>
+              </h3>
+              <ul className="store-good-fit-list">
+                {product.goodFit.points.map((point) => (
+                  <li key={point}>
+                    <Check
+                      className="mt-0.5 size-4 shrink-0 text-emerald-600"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </article>
+      ) : null}
 
       {SHOW_STORE_REVIEWS && product.reviews.length > 0 ? (
         <section className="store-reviews" aria-label="Customer reviews">
@@ -301,6 +314,11 @@ export function ProductDetails({
                 />
               </div>
               <p className="store-final-cta-note">{product.footerNote}</p>
+              {isDatabaseProduct ? (
+                <p className="mt-2 text-center text-[11px] text-slate-400">
+                  Use lawfully: consent &amp; DND rules apply
+                </p>
+              ) : null}
             </div>
           </section>
         );

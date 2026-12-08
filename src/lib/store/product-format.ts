@@ -2,12 +2,12 @@
  * Toggle to show or hide customer reviews and review counts across store pages.
  * When false, pages display a fresh 0.0 rating without review counts and hide the reviews section.
  */
-export const SHOW_STORE_REVIEWS: boolean = false;
+export const SHOW_STORE_REVIEWS: boolean = true;
 
 /**
  * Toggle to show or hide the offer countdown timer and remaining licenses box on product pages.
  */
-export const SHOW_STORE_OFFER_TIMER: boolean = false;
+export const SHOW_STORE_OFFER_TIMER: boolean = true;
 
 /**
  * Active payment gateway for storefront product checkout.
@@ -33,17 +33,22 @@ export const STORE_CHECKOUT_DISABLED_MESSAGE =
 /**
  * Toggle to show or hide the image overlay social-proof tag (e.g. "50+ sold yesterday!").
  */
-export const SHOW_STORE_SOCIAL_PROOF_TAG: boolean = false;
+export const SHOW_STORE_SOCIAL_PROOF_TAG: boolean = true;
 
 /**
  * Toggle to show or hide bonus sections/highlights across storefront product pages.
  */
-export const SHOW_STORE_BONUSES: boolean = false;
+export const SHOW_STORE_BONUSES: boolean = true;
 
 /**
  * Toggle to show or hide the "(GST included)" label next to product prices.
  */
-export const SHOW_STORE_GST_INCLUDED: boolean = false;
+export const SHOW_STORE_GST_INCLUDED: boolean = true;
+
+/**
+ * Toggle to show or hide the "About this product" section on product pages.
+ */
+export const SHOW_STORE_ABOUT_SECTION: boolean = false;
 
 export function formatMoney(amount: number, symbol: string) {
   const whole = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);

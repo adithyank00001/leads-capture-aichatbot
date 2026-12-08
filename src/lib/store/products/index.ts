@@ -78,10 +78,24 @@ export function isGrowscaleProductSlug(slug: string | null | undefined): boolean
 }
 
 /**
+ * Set to a positive number (e.g. 1) to temporarily override ALL store products
+ * to that INR price for testing. Set back to null to restore per-product prices.
+ */
+const ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR: number | null = 1;
+
+/**
  * NEXT_PUBLIC_STORE_PRICE_INR overrides the price of the live ads product ONLY.
- * Other products always use the price written in their own file.
+ * Other products always use the price written in their own file unless
+ * ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR is set.
  */
 function withLivePriceOverride(product: StoreProductConfig): StoreProductConfig {
+  if (
+    ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR != null &&
+    Number.isFinite(ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR) &&
+    ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR > 0
+  ) {
+    return { ...product, price: ALL_STORE_PRODUCTS_PRICE_OVERRIDE_INR };
+  }
   if (product.slug !== LIVE_ADS_PRODUCT_SLUG) {
     return product;
   }

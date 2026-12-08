@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { Mail } from "lucide-react";
+import { LifeBuoy, Mail } from "lucide-react";
 
 import { MetaPixelPurchase } from "@/components/meta-pixel-purchase";
 import { serverEnv } from "@/lib/env.server";
@@ -268,6 +268,30 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
                 <br />
                 Payment ID: {verification.paymentId}
               </p>
+
+              <div className="mt-6 rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 sm:p-5">
+                <div className="flex items-start gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-xs">
+                    <LifeBuoy className="size-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-slate-900">
+                      Need any help or support?
+                    </p>
+                    <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                      For download issues, order questions, or any support,
+                      email us directly:
+                    </p>
+                    <a
+                      href={`mailto:support@growscalex.com?subject=${encodeURIComponent(`Support Request - Payment ${verification.paymentId}`)}`}
+                      className="mt-2 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700"
+                    >
+                      <Mail className="size-4 text-orange-600 shrink-0" aria-hidden="true" />
+                      <span>support@growscalex.com</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </>
           ) : (
             <>
@@ -297,6 +321,21 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
                   </div>
                 );
               })()}
+              <div className="mt-6 rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 sm:p-5">
+                <p className="text-sm font-bold text-slate-900">
+                  Already paid or need support?
+                </p>
+                <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                  Contact our support team with your payment details:
+                </p>
+                <a
+                  href="mailto:support@growscalex.com"
+                  className="mt-2 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700"
+                >
+                  <Mail className="size-4 text-orange-600 shrink-0" aria-hidden="true" />
+                  <span>support@growscalex.com</span>
+                </a>
+              </div>
             </>
           )}
         </div>
