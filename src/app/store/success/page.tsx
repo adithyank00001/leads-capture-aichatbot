@@ -212,8 +212,7 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
               <p className="store-eyebrow">Payment successful</p>
               <h1 className="store-title text-[2rem]">You can download now</h1>
               <p className="mt-3 text-[var(--store-muted)]">
-                Thanks for buying <strong>{verification.productTitle}</strong>.
-                Your payment is confirmed. Download the PDF package below.
+                <strong>{verification.productTitle}</strong>
               </p>
 
               {!isSampleProduct ? (
