@@ -12,6 +12,7 @@ export const SHOW_STORE_OFFER_TIMER: boolean = false;
 /**
  * Active payment gateway for storefront product checkout.
  * Razorpay code remains in the codebase (disconnected when set to "cashfree").
+ * Storefront Cashfree checkout is active.
  */
 export type StorePaymentGateway = "cashfree" | "razorpay";
 
