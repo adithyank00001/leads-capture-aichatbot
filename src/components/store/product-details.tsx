@@ -1,6 +1,7 @@
 import { Check, Plus, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { ProductHighlightedStates } from "@/components/store/product-highlighted-states";
 import { ProductIncludedImages } from "@/components/store/product-included-images";
 import { ProductReviewFormLazy } from "@/components/store/product-review-form-lazy";
 import { ProductStars } from "@/components/store/product-stars";
@@ -47,6 +48,14 @@ export function ProductDetails({
         <h2>What&apos;s included</h2>
         <p className="store-included-headline whitespace-pre-line">{product.includedHeadline}</p>
         <p className="store-included-note">{product.includedNote}</p>
+        {product.highlightedStates &&
+        product.highlightedStates.states.length > 0 ? (
+          <ProductHighlightedStates
+            label={product.highlightedStates.label}
+            states={product.highlightedStates.states}
+            className="mb-5"
+          />
+        ) : null}
         <ul className="store-category-grid">
           {product.included.map((item) => {
             const labelLower = item.label.toLowerCase();

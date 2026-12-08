@@ -92,6 +92,11 @@ export type StoreProductContent = {
   >;
   /** Overlay tag on the main product image */
   socialProofTag: string;
+  /** Optional highlighted states/regions callout shown prominently in hero & details */
+  highlightedStates?: {
+    label?: string;
+    states: string[];
+  };
   /** Gallery — first image is the main one */
   images: ProductImage[];
   /** Option groups (like size/color on Shopify) */

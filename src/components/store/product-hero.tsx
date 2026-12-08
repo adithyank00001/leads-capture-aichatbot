@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { CashfreeLogo } from "@/components/store/cashfree-logo";
+import { ProductHighlightedStates } from "@/components/store/product-highlighted-states";
 import { ProductImage } from "@/components/store/product-image";
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreBuyCtaButton } from "@/components/store/store-buy-cta-button";
@@ -517,6 +518,14 @@ export function ProductHero({ product }: Props) {
             ) : null}
           </div>
           {SHOW_STORE_OFFER_TIMER ? <OfferCountdown /> : null}
+          {product.highlightedStates &&
+          product.highlightedStates.states.length > 0 ? (
+            <ProductHighlightedStates
+              label={product.highlightedStates.label}
+              states={product.highlightedStates.states}
+              className="mt-4"
+            />
+          ) : null}
 
           <ul className="store-highlights">
             {product.highlights.map((item) => {

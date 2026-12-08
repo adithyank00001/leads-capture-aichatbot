@@ -11,7 +11,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   published: true,
 
   catalogSubtitle:
-    "70 Lakh+ Verified Indian Car Owners · Instant download · Auto & insurance leads",
+    "70 Lakh+ Verified Indian Car Owners · Gujarat, Rajasthan & Uttarakhand · Instant download",
   badge: undefined,
   topSelling: false,
 
@@ -37,9 +37,14 @@ export const carOwnersDatabase: StoreProductConfig = {
   rating: 4.7,
   reviewCount: 500,
   socialProofTag: "🔥 100+ sold yesterday!",
+  highlightedStates: {
+    label: "States Included",
+    states: ["Gujarat", "Rajasthan", "Uttarakhand"],
+  },
   highlights: [
     "⚡ Instant digital download via Google Drive",
     "🚗 70 Lakh+ High Quality Verified Indian Car Owners",
+    "📍 States Covered: Gujarat, Rajasthan, Uttarakhand",
     "📋 Includes Name, Mobile, Car Brand/Model, City & State Details",
     "📊 Clean & Organized Excel Sheets (Filter by State & City)",
     "♾️ Lifetime access to all files (One-time payment, zero subscriptions)",
@@ -138,6 +143,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     { label: "Fuel Type & Vehicle Category (Where Available)" },
     { label: "Pin Code / Location" },
     { label: "Email Address (Where Available)" },
+    { label: "States Included: Gujarat, Rajasthan, Uttarakhand" },
     { label: "State-Wise Categorized Folders (All India)" },
   ],
 
