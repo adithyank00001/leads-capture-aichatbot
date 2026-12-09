@@ -56,26 +56,48 @@ export const pageview = (eventID?: string) => {
   window.fbq?.("track", "PageView");
 };
 
+function dispatchPixelEvent(
+  command: "track" | "trackCustom",
+  name: string,
+  options: Record<string, unknown> = {},
+  eventOptions: TrackEventOptions = {},
+) {
+  try {
+    if (typeof window === "undefined") return;
+    const testCode = eventOptions.test_event_code || getBrowserTestEventCode();
+    const extra: Record<string, unknown> = {};
+    if (eventOptions.eventID) {
+      extra.eventID = eventOptions.eventID;
+    }
+    if (testCode) {
+      extra.test_event_code = testCode;
+    }
+
+    if (Object.keys(extra).length > 0) {
+      window.fbq?.(command, name, options, extra);
+      return;
+    }
+
+    window.fbq?.(command, name, options);
+  } catch {
+    // Pixel must never break checkout.
+  }
+}
+
 export const track = (
   name: string,
   options: Record<string, unknown> = {},
   eventOptions: TrackEventOptions = {},
 ) => {
-  const testCode = eventOptions.test_event_code || getBrowserTestEventCode();
-  const extra: Record<string, unknown> = {};
-  if (eventOptions.eventID) {
-    extra.eventID = eventOptions.eventID;
-  }
-  if (testCode) {
-    extra.test_event_code = testCode;
-  }
+  dispatchPixelEvent("track", name, options, eventOptions);
+};
 
-  if (Object.keys(extra).length > 0) {
-    window.fbq?.("track", name, options, extra);
-    return;
-  }
-
-  window.fbq?.("track", name, options);
+export const trackCustom = (
+  name: string,
+  options: Record<string, unknown> = {},
+  eventOptions: TrackEventOptions = {},
+) => {
+  dispatchPixelEvent("trackCustom", name, options, eventOptions);
 };
 
 /**

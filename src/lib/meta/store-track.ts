@@ -1,5 +1,5 @@
 import { trackPixelAndCapi } from "@/lib/meta/browser-track";
-import { setPixelUserData } from "@/lib/fbpixel";
+import { setPixelUserData, trackCustom } from "@/lib/fbpixel";
 import { normalizeStoreEmail } from "@/lib/store/email";
 
 const STORE_PRODUCT_ID = "pan-india-leads-2026";
@@ -105,6 +105,30 @@ export function trackStoreInitiateCheckout(input: {
     undefined,
     userData,
   );
+}
+
+/**
+ * First-button click ("Download My Leads Now") — browser-only Pixel Custom Event.
+ * Tracks modal-open clicks without affecting InitiateCheckout/Purchase EMQ or CAPI.
+ */
+export function trackStoreBuyButtonClick(input: {
+  value: number;
+  currency?: string;
+  quantity?: number;
+  contentName?: string;
+  contentIds?: string[];
+}): void {
+  const payload = storeContentPayload({
+    value: input.value,
+    quantity: input.quantity,
+    contentName: input.contentName,
+    contentIds: input.contentIds,
+  });
+
+  trackCustom("BuyButtonClick", {
+    ...payload,
+    currency: input.currency ?? "INR",
+  });
 }
 
 /**

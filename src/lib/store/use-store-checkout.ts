@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { StoreCustomerContact } from "@/components/store/store-contact-modal";
-import { trackStoreInitiateCheckout } from "@/lib/meta/store-track";
+import {
+  trackStoreBuyButtonClick,
+  trackStoreInitiateCheckout,
+} from "@/lib/meta/store-track";
 import { readBrowserMetaClickIds } from "@/lib/meta/fbc";
 import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 import {
@@ -358,6 +361,13 @@ export function useStoreCheckout({
     if (STORE_PAYMENT_GATEWAY === "cashfree") {
       setPayError(null);
       setContactOpen(true);
+      trackStoreBuyButtonClick({
+        value: lineTotal,
+        currency: product.currency,
+        quantity,
+        contentName: product.title,
+        contentIds: [product.contentId],
+      });
       if (cashfreeEnvRef.current) {
         void warmupCashfreeCheckout(cashfreeEnvRef.current);
       } else {
