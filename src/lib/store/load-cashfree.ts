@@ -72,7 +72,9 @@ function failLoad(reject: (reason?: unknown) => void) {
 /**
  * Load Cashfree JS SDK v3 on demand (or reuse an in-flight download).
  */
-export function loadCashfreeCheckout(): Promise<CashfreeFactory> {
+export function loadCashfreeCheckout(options?: {
+  lowPriority?: boolean;
+}): Promise<CashfreeFactory> {
   if (typeof window === "undefined") {
     return Promise.reject(new Error("Cashfree can only open in the browser."));
   }
@@ -115,6 +117,10 @@ export function loadCashfreeCheckout(): Promise<CashfreeFactory> {
     const script = document.createElement("script");
     script.src = CASHFREE_SCRIPT_URL;
     script.async = true;
+    if (options?.lowPriority && "fetchPriority" in script) {
+      (script as HTMLScriptElement & { fetchPriority: string }).fetchPriority =
+        "low";
+    }
     script.onload = finishOk;
     script.onerror = () => failLoad(reject);
     document.body.appendChild(script);
@@ -142,7 +148,7 @@ export async function warmupCashfreeCheckout(
 }
 
 export function prefetchCashfreeCheckout(): void {
-  void warmupCashfreeCheckout();
+  void loadCashfreeCheckout({ lowPriority: true }).catch(() => undefined);
 }
 
 /**

@@ -12,6 +12,7 @@ import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 import {
   loadCashfreeCheckout,
   openCashfreeModalCheckout,
+  prefetchCashfreeCheckout,
   warmupCashfreeCheckout,
   type CashfreeEnvironment,
 } from "@/lib/store/load-cashfree";
@@ -47,7 +48,7 @@ export function useStoreCheckout({
   const checkoutLock = useRef(false);
   const cashfreeEnvRef = useRef<CashfreeEnvironment | undefined>(undefined);
 
-  /** After first paint: warm active gateway SDK + order API + ping_atom. */
+  /** After load + 3s idle: gently cache gateway JS at low priority without mounting Cashfree iframe yet. */
   useEffect(() => {
     let cancelled = false;
     let idleId: number | undefined;
@@ -64,18 +65,7 @@ export function useStoreCheckout({
     const runWarmup = () => {
       if (cancelled || !ENABLE_STORE_CHECKOUT) return;
       if (STORE_PAYMENT_GATEWAY === "cashfree") {
-        void warmupCashfreeCheckout(cashfreeEnvRef.current);
-        void fetch("/api/store/cashfree/order", {
-          method: "GET",
-          cache: "no-store",
-        })
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data: { environment?: CashfreeEnvironment } | null) => {
-            if (cancelled || !data?.environment) return;
-            cashfreeEnvRef.current = data.environment;
-            void warmupCashfreeCheckout(data.environment);
-          })
-          .catch(() => undefined);
+        prefetchCashfreeCheckout();
       } else {
         prefetchRazorpayCheckout();
         void fetch("/api/store/razorpay/order", {
@@ -87,11 +77,16 @@ export function useStoreCheckout({
 
     const scheduleIdle = () => {
       if (cancelled) return;
-      if (typeof win.requestIdleCallback === "function") {
-        idleId = win.requestIdleCallback(() => runWarmup(), { timeout: 1200 });
-      } else {
-        timeoutId = window.setTimeout(runWarmup, 800);
-      }
+      timeoutId = window.setTimeout(() => {
+        if (cancelled) return;
+        if (typeof win.requestIdleCallback === "function") {
+          idleId = win.requestIdleCallback(() => runWarmup(), {
+            timeout: 1500,
+          });
+        } else {
+          runWarmup();
+        }
+      }, 1500);
     };
 
     if (document.readyState === "complete") {
