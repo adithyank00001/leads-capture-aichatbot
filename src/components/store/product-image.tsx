@@ -22,12 +22,6 @@ export function ProductImage({
   const fitClass = fit === "cover" ? "object-cover" : "object-contain";
   const deliverySrc = cloudinaryDeliveryUrl(src, { width });
   const isCloudinary = src.includes("res.cloudinary.com");
-
-  if (priority && isCloudinary) {
-    preconnect("https://res.cloudinary.com");
-    preload(deliverySrc, { as: "image", fetchPriority: "high" });
-  }
-
   const srcSet =
     isCloudinary && width >= 400
       ? [
@@ -36,6 +30,15 @@ export function ProductImage({
           `${deliverySrc} ${width}w`,
         ].join(", ")
       : undefined;
+
+  if (priority && isCloudinary) {
+    preconnect("https://res.cloudinary.com");
+    // When srcSet is set, React hoists one responsive imageSrcSet preload from <img>;
+    // avoid a second fixed-width preload that makes mobile download two sizes.
+    if (!srcSet) {
+      preload(deliverySrc, { as: "image", fetchPriority: "high" });
+    }
+  }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
