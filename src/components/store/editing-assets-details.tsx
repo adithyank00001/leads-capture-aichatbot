@@ -231,6 +231,7 @@ const BUNDLE_TABLE_ROWS = [
   { item: "1,00,000+ Editing Files", access: "Included" },
   { item: "5 Video Editing Courses", access: "Included" },
   { item: "5 Software Learning Paths", access: "Included" },
+  { item: "Graphics Design Bonus Bundle", access: "Included" },
   { item: "Lifetime Access", access: "Included" },
 ] as const;
 

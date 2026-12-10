@@ -23,7 +23,8 @@ export const editingAssets: StoreProductConfig = {
   brandName: "Verified Seller",
   eyebrow: "Digital Download · Instant Access",
   title: "All-In-One Video Editing Assets Bundle + Video Editing Course 2026",
-  subtitleLead: "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses.",
+  subtitleLead:
+    "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses + Graphics Design Bonus Bundle.",
   subtitle:
     "Everything you need to create cinematic videos, professional reels, YouTube edits and eye-catching content — without spending hours searching for assets or figuring everything out yourself.",
   price: 197,
@@ -37,6 +38,14 @@ export const editingAssets: StoreProductConfig = {
     "1,00,000+ Ready-to-Use Editing Files",
     "5 Complete Video Editing Courses",
     "Lifetime Access to Downloaded Resources",
+    {
+      text: "Graphics Design Bonus Bundle Included Free",
+      badge: "🎁 Bonus",
+      worth: "FREE BONUS",
+      points: [
+        "Graphics Design Bonus Bundle (YouTube Thumbnails, PSD Templates, Creator Fonts, Icons & Social Media Kits, etc.)",
+      ],
+    },
   ],
   socialProofTag: "🎬 100+ Creators Bought Yesterday",
   images: [
@@ -170,7 +179,7 @@ export const editingAssets: StoreProductConfig = {
     {
       question: "What exactly will I get?",
       answer:
-        "You will get a 50GB+ video editing assets bundle containing 1,00,000+ files, along with 5 video editing courses.",
+        "You will get a 50GB+ video editing assets bundle containing 1,00,000+ files, 5 video editing courses, plus a Graphics Design Bonus Bundle.",
     },
     {
       question: "Which editing software is supported?",
