@@ -7,7 +7,7 @@ import {
   type ClientForwardableCapiEvent,
 } from "@/lib/meta/capi";
 import { getMetaAttributionFromRequest } from "@/lib/meta/attribution";
-import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
+import { isValidFbc, isValidFbp, resolveFbc } from "@/lib/meta/fbc";
 import { isValidMetaVisitorId } from "@/lib/meta/visitor-id";
 import { assertMetaEventsRateLimits } from "@/lib/rate-limit";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -123,7 +123,7 @@ function resolveEventSourceUrl(
       return null;
     }
 
-    return url.toString();
+    return trimmed;
   } catch {
     return null;
   }
@@ -197,10 +197,15 @@ export async function POST(request: Request) {
     const clientFbc = parseClientFbc(body.fbc);
     const visitorId = parseVisitorId(body.visitorId) ?? fromCookies.visitorId;
 
-    // Prefer explicit browser click ids (more reliable than Cookie header alone).
+    // Prefer explicit browser click ids, but never let a stale/mutated cookie override a live fbclid in the URL.
+    const fbc = resolveFbc({
+      cookieFbc: clientFbc ?? fromCookies.fbc,
+      urls: [eventSourceUrl],
+    });
+
     const attribution = {
       fbp: clientFbp ?? fromCookies.fbp,
-      fbc: clientFbc ?? fromCookies.fbc,
+      fbc,
       clientIp: fromCookies.clientIp,
       userAgent: fromCookies.userAgent,
       ...(visitorId ? { visitorId } : {}),

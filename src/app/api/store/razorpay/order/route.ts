@@ -4,7 +4,7 @@ import {
   getMetaAttributionFromRequest,
   metaAttributionToMetadata,
 } from "@/lib/meta/attribution";
-import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
+import { isValidFbc, isValidFbp, resolveFbc } from "@/lib/meta/fbc";
 import { isValidStoreEmail, normalizeStoreEmail } from "@/lib/store/email";
 import type { StoreProductConfig } from "@/lib/store/product-content";
 import {
@@ -124,7 +124,10 @@ export async function POST(request: Request) {
         : undefined;
     const attribution = {
       fbp: clientFbp ?? attributionFromRequest.fbp,
-      fbc: clientFbc ?? attributionFromRequest.fbc,
+      fbc: resolveFbc({
+        cookieFbc: clientFbc ?? attributionFromRequest.fbc,
+        urls: [eventSourceUrl],
+      }),
       clientIp: attributionFromRequest.clientIp,
       userAgent: attributionFromRequest.userAgent,
     };

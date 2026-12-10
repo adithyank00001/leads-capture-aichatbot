@@ -1,4 +1,5 @@
 import { FB_PIXEL_ID } from "@/lib/fbpixel";
+import { RAW_FBC_STORAGE_KEY } from "@/lib/meta/fbc";
 import {
   getMetaPageContentName,
   META_PAGE_CONTENT_NAMES,
@@ -69,12 +70,6 @@ var testCodeMatch=/(?:^|[?&#])(?:test_event_code|testCode)=([^&#]+)/i.exec(locat
 var testEventCode=testCodeMatch&&testCodeMatch[1]?decodeURIComponent(testCodeMatch[1]).trim():"";
 window.__LEADCX_META__={initialPageViewKey:key,initialPageViewEventId:eventId,pixelBootstrapped:true,pixelPageViewQueued:true,capiPageViewSent:false,testEventCode:testEventCode||undefined};
 try{
-var m=/(?:^|[?&#])fbclid=([^&#]+)/i.exec(location.href);
-var fbclid=m&&m[1]?String(m[1]).trim():"";
-while(fbclid.indexOf("%25")>=0){
-try{var fd=decodeURIComponent(fbclid);if(fd===fbclid)break;fbclid=fd;}catch(e){break;}
-}
-if(fbclid&&fbclid.indexOf(";")<0){
 var raw="";
 var parts=document.cookie.split(";");
 for(var c=0;c<parts.length;c++){
@@ -85,11 +80,25 @@ var existing=raw;
 while(existing.indexOf("%25")>=0){
 try{var d=decodeURIComponent(existing);if(d===existing||d.indexOf("fb.")!==0)break;existing=d;}catch(e){break;}
 }
-var fbc="fb.1."+Date.now()+"."+fbclid;
-if(!existing||existing.indexOf("."+fbclid)<0||raw!==existing){
+var storedRaw="";
+try{storedRaw=sessionStorage.getItem("${RAW_FBC_STORAGE_KEY}")||"";}catch(e){}
+var getFbcId=function(v){if(!v)return"";var p=v.split(".");return(p.length>=4&&p[0]==="fb")?p.slice(3).join("."):"";};
 var secure=location.protocol==="https:"?"; Secure":"";
-if(existing&&existing.indexOf("."+fbclid)>=0){fbc=existing;}
+var m=/(?:^|[?&#])fbclid=([^&#]+)/i.exec(location.href);
+var fbclid=m&&m[1]?String(m[1]).trim():"";
+if(fbclid&&fbclid.indexOf(";")<0&&!/[\\r\\n]/.test(fbclid)){
+var fbc="fb.1."+Date.now()+"."+fbclid;
+if(storedRaw&&getFbcId(storedRaw)===fbclid){fbc=storedRaw;}
+else if(existing&&getFbcId(existing)===fbclid){fbc=existing;}
+window.__LEADCX_META__.rawFbc=fbc;
+try{sessionStorage.setItem("${RAW_FBC_STORAGE_KEY}",fbc);}catch(e){}
+if(raw!==fbc){
 document.cookie="_fbc="+fbc+"; Path=/; Max-Age=7776000; SameSite=Lax"+secure;
+}
+}else if(!fbclid&&storedRaw&&/^fb\\.\\d+\\.\\d+\\..+/.test(storedRaw)&&storedRaw.indexOf(";")<0&&!/[\\r\\n]/.test(storedRaw)){
+window.__LEADCX_META__.rawFbc=storedRaw;
+if(raw!==storedRaw){
+document.cookie="_fbc="+storedRaw+"; Path=/; Max-Age=7776000; SameSite=Lax"+secure;
 }
 }
 }catch(e){}

@@ -5,7 +5,7 @@ import {
   getMetaAttributionFromRequest,
   metaAttributionToMetadata,
 } from "@/lib/meta/attribution";
-import { isValidFbc, isValidFbp } from "@/lib/meta/fbc";
+import { isValidFbc, isValidFbp, resolveFbc } from "@/lib/meta/fbc";
 import { isValidMetaVisitorId } from "@/lib/meta/visitor-id";
 import {
   CASHFREE_FALLBACK_PHONE,
@@ -142,7 +142,10 @@ export async function POST(request: Request) {
         : undefined;
     const attribution = {
       fbp: clientFbp ?? attributionFromRequest.fbp,
-      fbc: clientFbc ?? attributionFromRequest.fbc,
+      fbc: resolveFbc({
+        cookieFbc: clientFbc ?? attributionFromRequest.fbc,
+        urls: [eventSourceUrl],
+      }),
       clientIp: attributionFromRequest.clientIp,
       userAgent: attributionFromRequest.userAgent,
       ...(clientVisitorId ?? attributionFromRequest.visitorId

@@ -118,6 +118,9 @@ export function forwardCapiEvent(
     // Cookie write must never break tracking.
   }
 
+  // Lock the clean landing/snapshot fbc before waiting for fbevents.js to set _fbp.
+  const lockedFbc = clickIds.fbc;
+
   // If fbevents.js hasn't set _fbp yet on initial PageView/ViewContent, wait briefly so CAPI captures fbp.
   if (
     !clickIds.fbp &&
@@ -139,7 +142,12 @@ export function forwardCapiEvent(
         // ignore
       }
       try {
-        dispatchCapiBeacon(buildBody(clickIds));
+        dispatchCapiBeacon(
+          buildBody({
+            fbp: clickIds.fbp,
+            fbc: lockedFbc ?? clickIds.fbc,
+          }),
+        );
       } catch {
         // ignore
       }

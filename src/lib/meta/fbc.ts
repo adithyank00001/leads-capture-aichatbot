@@ -2,6 +2,7 @@
 
 const FBC_COOKIE = "_fbc";
 const FBP_COOKIE = "_fbp";
+export const RAW_FBC_STORAGE_KEY = "__gs_meta_raw_fbc_v1";
 const FBC_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;
 /** Meta: when generating on the server without writing a cookie, use subdomain index 1. */
 const DEFAULT_SUBDOMAIN_INDEX = 1;
@@ -64,14 +65,10 @@ export function extractFbclidFromUrl(
     return undefined;
   }
 
-  // Meta rejects a decoded/modified fbclid — keep the raw query value (no URLSearchParams).
-  // If the URL was over-encoded (%252F), unwrap transport layers only.
+  // Meta rejects a decoded/modified fbclid — keep the exact raw query value.
   const match = /(?:^|[?&#])fbclid=([^&#]+)/i.exec(url);
   const fbclid = match?.[1]?.trim();
-  if (!fbclid) {
-    return undefined;
-  }
-  return unwrapTransportEncoding(fbclid) || undefined;
+  return fbclid || undefined;
 }
 
 export function extractFbclidFromFbc(fbc: string): string | undefined {
@@ -175,9 +172,53 @@ export function isValidFbp(value: string | null | undefined): value is string {
   );
 }
 
+function readBrowserRawFbcSnapshot(): string | undefined {
+  if (typeof window === "undefined") {
+    return undefined;
+  }
+
+  const fromBoot = (
+    window as Window & { __LEADCX_META__?: { rawFbc?: string } }
+  ).__LEADCX_META__?.rawFbc?.trim();
+  if (isSafeFbcCookieValue(fromBoot ?? "")) {
+    return fromBoot;
+  }
+
+  try {
+    const fromStorage = window.sessionStorage
+      .getItem(RAW_FBC_STORAGE_KEY)
+      ?.trim();
+    if (fromStorage && isSafeFbcCookieValue(fromStorage)) {
+      return fromStorage;
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+
+  return undefined;
+}
+
+function writeBrowserRawFbcSnapshot(fbc: string): void {
+  if (typeof window === "undefined" || !isSafeFbcCookieValue(fbc)) {
+    return;
+  }
+
+  const win = window as Window & { __LEADCX_META__?: { rawFbc?: string } };
+  if (win.__LEADCX_META__) {
+    win.__LEADCX_META__.rawFbc = fbc;
+  }
+
+  try {
+    window.sessionStorage.setItem(RAW_FBC_STORAGE_KEY, fbc);
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
 /**
  * Capture fbclid from the current page into a first-party _fbc cookie (90 days).
- * Safe to call often; only writes when needed. Returns the fbc value if known.
+ * Preserves the exact raw fbclid in sessionStorage so fbevents.js re-encoding or
+ * decoding cannot corrupt subsequent ViewContent / InitiateCheckout events.
  */
 export function ensureBrowserFbcCookie(): string | undefined {
   if (typeof window === "undefined" || typeof document === "undefined") {
@@ -185,16 +226,29 @@ export function ensureBrowserFbcCookie(): string | undefined {
   }
 
   const pageUrl = window.location.href;
+  const urlFbclid = extractFbclidFromUrl(pageUrl);
   const rawCookie = readRawBrowserCookie(FBC_COOKIE);
   const normalizedCookie = normalizeFbcCookieValue(rawCookie);
+  const snapshot = readBrowserRawFbcSnapshot();
+
+  // When a live fbclid is in the URL, prefer an existing snapshot/cookie ONLY if its fbclid matches verbatim.
+  // Otherwise prefer the untouched session snapshot over a cookie that fbevents.js may have mutated.
+  const baseCookie = urlFbclid
+    ? snapshot && extractFbclidFromFbc(snapshot) === urlFbclid
+      ? snapshot
+      : normalizedCookie
+    : snapshot ?? normalizedCookie;
+
   const resolved = resolveFbc({
-    cookieFbc: normalizedCookie,
+    cookieFbc: baseCookie,
     urls: [pageUrl],
   });
 
   if (!resolved || !isSafeFbcCookieValue(resolved)) {
     return undefined;
   }
+
+  writeBrowserRawFbcSnapshot(resolved);
 
   // Rewrite when missing, logical value changed, or legacy %25 encoding is still stored.
   if (rawCookie === resolved) {

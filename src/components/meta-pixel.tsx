@@ -23,6 +23,7 @@ declare global {
       pixelPageViewQueued?: boolean;
       capiPageViewSent?: boolean;
       testEventCode?: string;
+      rawFbc?: string;
     };
   }
 }
