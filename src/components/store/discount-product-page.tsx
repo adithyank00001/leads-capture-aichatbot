@@ -23,7 +23,7 @@ export function DiscountProductPage({
         </aside>
       ) : null}
       <ProductHeader brandName={product.brandName} />
-      <main className="store-shell py-8 sm:py-12 lg:py-16">
+      <main className="store-shell pt-0 pb-8 sm:pb-12 lg:pb-16">
         <DiscountProductHero product={product} />
         <ProductDetails product={product} />
       </main>

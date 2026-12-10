@@ -12,6 +12,7 @@ import {
 } from "@/lib/store/hidden-products";
 import { carOwnersDatabase } from "@/lib/store/products/car-owners-database";
 import { crmBlueprint } from "@/lib/store/products/crm-blueprint";
+import { editingAssets } from "@/lib/store/products/editing-assets";
 import { hniDatabase } from "@/lib/store/products/hni-database";
 import { panIndiaLeads2026 } from "@/lib/store/products/pan-india-leads-2026";
 import { sampleProduct } from "@/lib/store/products/sample-product";
@@ -49,6 +50,7 @@ export const GROWSCALE_PRODUCT_SLUGS = [
   "sample-product",
   "poster-pack",
   "car-owners-database",
+  "editing-assets",
 ] as const;
 
 /**
@@ -73,6 +75,7 @@ export function isGrowscaleProductSlug(slug: string | null | undefined): boolean
     clean === "business-real-estate-leads" ||
     clean === "sample-product" ||
     clean === "car-owners-database" ||
+    clean === "editing-assets" ||
     LEGACY_LIVE_PURCHASE_SLUGS.includes(clean)
   );
 }
@@ -125,6 +128,7 @@ const REGISTERED_PRODUCTS: StoreProductConfig[] = [
   sampleProduct,
   carOwnersDatabase,
   usaB2bLeads,
+  editingAssets,
 ];
 
 export const storeProducts: StoreProductConfig[] =

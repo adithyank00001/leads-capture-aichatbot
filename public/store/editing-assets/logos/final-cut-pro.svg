@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fcpBg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#27272A"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="fcpPrism" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF3B30"/>
+      <stop offset="0.33" stop-color="#FFCC00"/>
+      <stop offset="0.66" stop-color="#34C759"/>
+      <stop offset="1" stop-color="#007AFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#fcpBg)"/>
+  <rect x="14" y="21" width="36" height="28" rx="5" fill="#18181B" stroke="url(#fcpPrism)" stroke-width="3"/>
+  <path d="M15 21L21 13H49L43 21H15Z" fill="url(#fcpPrism)"/>
+  <path d="M23 13L29 21M35 13L41 21" stroke="#09090B" stroke-width="2.4"/>
+  <path d="M28 29.5L40 35.5L28 41.5V29.5Z" fill="#FFFFFF"/>
+</svg>

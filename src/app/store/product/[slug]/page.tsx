@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DiscountProductPage } from "@/components/store/discount-product-page";
+import { EditingAssetsProductPage } from "@/components/store/editing-assets-product-page";
 import { StoreProductPage } from "@/components/store/product-page";
 import {
   DISCOUNT_INDIAN_DATABASE_SLUG,
@@ -84,6 +85,9 @@ export default async function StoreSlugProductPage({ params }: Props) {
   }
   if (slug === DISCOUNT_INDIAN_DATABASE_SLUG) {
     return <DiscountProductPage product={product} />;
+  }
+  if (slug === "editing-assets") {
+    return <EditingAssetsProductPage product={product} />;
   }
   return <StoreProductPage product={product} />;
 }
