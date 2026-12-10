@@ -8,6 +8,39 @@ import { ensureBrowserFbcCookie } from "@/lib/meta/fbc";
 import { getOrCreateBrowserMetaVisitorId } from "@/lib/meta/visitor-id";
 
 const PURCHASE_TRACK_KEY = "leady_meta_pixel_purchase";
+const trackedPurchaseEventIds = new Set<string>();
+
+function hasTrackedPurchase(storageKey: string, eventId: string): boolean {
+  if (trackedPurchaseEventIds.has(eventId)) {
+    return true;
+  }
+  try {
+    if (window.localStorage.getItem(storageKey) === "1") {
+      return true;
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+  try {
+    return window.sessionStorage.getItem(storageKey) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markPurchaseTracked(storageKey: string, eventId: string): void {
+  trackedPurchaseEventIds.add(eventId);
+  try {
+    window.localStorage.setItem(storageKey, "1");
+  } catch {
+    // ignore storage restrictions
+  }
+  try {
+    window.sessionStorage.setItem(storageKey, "1");
+  } catch {
+    // ignore storage restrictions
+  }
+}
 
 type MetaPixelPurchaseProps = {
   eventId: string;
@@ -63,7 +96,7 @@ export function MetaPixelPurchase({
     }
 
     const storageKey = `${PURCHASE_TRACK_KEY}:${trimmedEventId}`;
-    if (window.sessionStorage.getItem(storageKey) === "1") {
+    if (hasTrackedPurchase(storageKey, trimmedEventId)) {
       return;
     }
 
@@ -123,7 +156,7 @@ export function MetaPixelPurchase({
       },
       { eventID: trimmedEventId },
     );
-    window.sessionStorage.setItem(storageKey, "1");
+    markPurchaseTracked(storageKey, trimmedEventId);
   }, [
     contentIds,
     contentName,

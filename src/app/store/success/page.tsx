@@ -25,6 +25,8 @@ export const dynamic = "force-dynamic";
 
 /** Success-page email is only a short backup; late revisits must not re-send (Resend idempotency ~24h). */
 const SUCCESS_EMAIL_BACKUP_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+/** Success-page Meta Purchase only fires while the payment is fresh; revisits must not re-count sales. */
+const SUCCESS_META_PURCHASE_MAX_AGE_MS = 30 * 60 * 1000;
 
 type Props = {
   searchParams: Promise<{
@@ -51,11 +53,11 @@ type StoreSuccessView = {
   paidAt: string | null;
 };
 
-function isPaidRecently(paidAt: string | null): boolean {
+function isPaidRecently(paidAt: string | null, maxAgeMs: number): boolean {
   if (!paidAt) return true;
   const paidAtMs = Date.parse(paidAt);
   if (!Number.isFinite(paidAtMs)) return true;
-  return Date.now() - paidAtMs <= SUCCESS_EMAIL_BACKUP_MAX_AGE_MS;
+  return Date.now() - paidAtMs <= maxAgeMs;
 }
 
 export default async function StoreSuccessPage({ searchParams }: Props) {
@@ -135,44 +137,55 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
   const requestHeaders = await headers();
   const origin = serverEnv.appUrl.replace(/\/+$/, "") || "http://localhost:3000";
   const paidRecently = verification.ok
-    ? isPaidRecently(verification.paidAt)
+    ? isPaidRecently(verification.paidAt, SUCCESS_EMAIL_BACKUP_MAX_AGE_MS)
+    : false;
+  const shouldTrackMetaPurchase = verification.ok
+    ? isPaidRecently(verification.paidAt, SUCCESS_META_PURCHASE_MAX_AGE_MS)
     : false;
 
   const isSampleProduct =
     verification.ok && verification.productSlug === "sample-product";
 
+  const metaPurchaseEventId = verification.ok
+    ? verification.orderId?.startsWith("cf_store_")
+      ? verification.orderId
+      : verification.paymentId
+    : "";
+
   if (verification.ok && !isSampleProduct) {
     await Promise.all([
-      sendPurchaseEventFromPageRequest({
-        paymentId: verification.paymentId,
-        email: verification.email,
-        customer: buildStorePurchaseCustomer({
-          paymentId: verification.paymentId,
-          orderId: verification.orderId,
-          email: verification.email,
-          phone: verification.phone,
-          fullName: verification.customerName,
-          productSlug: verification.productSlug,
-          productTitle: verification.productTitle,
-          value: verification.value,
-          currency: verification.currency,
-          quantity: verification.quantity,
-        }),
-        eventSourceUrl: `${origin}/store/success`,
-        requestHeaders,
-        customData: buildStorePurchaseCustomData({
-          paymentId: verification.paymentId,
-          orderId: verification.orderId,
-          email: verification.email,
-          phone: verification.phone,
-          fullName: verification.customerName,
-          productSlug: verification.productSlug,
-          productTitle: verification.productTitle,
-          value: verification.value,
-          currency: verification.currency,
-          quantity: verification.quantity,
-        }),
-      }),
+      shouldTrackMetaPurchase
+        ? sendPurchaseEventFromPageRequest({
+            paymentId: metaPurchaseEventId,
+            email: verification.email,
+            customer: buildStorePurchaseCustomer({
+              paymentId: verification.paymentId,
+              orderId: verification.orderId,
+              email: verification.email,
+              phone: verification.phone,
+              fullName: verification.customerName,
+              productSlug: verification.productSlug,
+              productTitle: verification.productTitle,
+              value: verification.value,
+              currency: verification.currency,
+              quantity: verification.quantity,
+            }),
+            eventSourceUrl: `${origin}/store/success`,
+            requestHeaders,
+            customData: buildStorePurchaseCustomData({
+              paymentId: verification.paymentId,
+              orderId: verification.orderId,
+              email: verification.email,
+              phone: verification.phone,
+              fullName: verification.customerName,
+              productSlug: verification.productSlug,
+              productTitle: verification.productTitle,
+              value: verification.value,
+              currency: verification.currency,
+              quantity: verification.quantity,
+            }),
+          })
+        : Promise.resolve(),
       // Backup only while purchase is fresh. Late revisits skip email
       // (Resend idempotency expires ~24h and was causing duplicate sends).
       paidRecently
@@ -190,9 +203,9 @@ export default async function StoreSuccessPage({ searchParams }: Props) {
 
   return (
     <div className="store-root min-h-full">
-      {verification.ok && !isSampleProduct ? (
+      {verification.ok && !isSampleProduct && shouldTrackMetaPurchase ? (
         <MetaPixelPurchase
-          eventId={verification.paymentId}
+          eventId={metaPurchaseEventId}
           value={verification.value}
           currency={verification.currency}
           contentName={verification.productTitle}

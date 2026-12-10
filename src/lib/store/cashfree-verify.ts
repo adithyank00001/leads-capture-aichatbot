@@ -222,7 +222,8 @@ export async function dispatchCashfreePostPaymentEffects(input: {
 
   await Promise.all([
     sendPurchaseEvent({
-      paymentId: input.paymentId,
+      // Use canonical orderId so webhook, verify, return, and /store/success always share one event_id.
+      paymentId: input.orderId,
       email: input.email,
       customer: buildStorePurchaseCustomer(metaInput),
       attribution: input.attribution,
