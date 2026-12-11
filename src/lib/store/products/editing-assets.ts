@@ -14,8 +14,9 @@ export const editingAssets: StoreProductConfig = {
   badge: undefined,
   topSelling: false,
   download: {
-    relativePrivatePath: "store/downloads/EDITING-ASSETS-SAMPLE-2026.pdf",
-    fileName: "EDITING-ASSETS-SAMPLE-2026.pdf",
+    relativePrivatePath:
+      "store/downloads/ALL-IN-ONE-VIDEO-EDITING-ASSETS-BUNDLE-2026.pdf",
+    fileName: "ALL-IN-ONE-VIDEO-EDITING-ASSETS-BUNDLE-2026.pdf",
     contentType: "application/pdf",
   },
   driveDownloadUrl: null,
@@ -27,7 +28,7 @@ export const editingAssets: StoreProductConfig = {
     "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses + Graphics Design Bonus Bundle.",
   subtitle:
     "Everything you need to create cinematic videos, professional reels, YouTube edits and eye-catching content — without spending hours searching for assets or figuring everything out yourself.",
-  price: 197,
+  price: 1,
   compareAtPrice: 3499,
   currency: "INR",
   currencySymbol: "₹",

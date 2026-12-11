@@ -225,7 +225,7 @@ export async function sendStorePurchaseEmail(
 
   const result = await sendResendEmail({
     to: toEmail,
-    subject: `Your leads package is ready — ${productTitle}`,
+    subject: `Your package is ready — ${productTitle}`,
     text: textLines.join("\n"),
     html,
     replyTo: serverEnv.contactInboxEmail,
