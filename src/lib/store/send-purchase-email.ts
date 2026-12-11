@@ -3,7 +3,6 @@ import "server-only";
 import { readFile } from "fs/promises";
 
 import { sendResendEmail } from "@/lib/email/resend";
-import { serverEnv } from "@/lib/env.server";
 import {
   getStoreDownloadForSlug,
   type ResolvedStoreDownload,
@@ -186,7 +185,7 @@ export async function sendStorePurchaseEmail(
 
   textLines.push(
     "",
-    "Questions? Reply to this email or contact growscalexx@gmail.com",
+    "Questions? Reply to this email or contact support@growscalex.com",
     "",
     "— growscaleX",
   );
@@ -213,7 +212,7 @@ export async function sendStorePurchaseEmail(
   </p>
   <p>Your PDF package is <strong>attached</strong> to this email.</p>
   ${driveButtonHtml}
-  <p style="font-size:13px;color:#666;">Questions? Reply to this email or write to growscalexx@gmail.com</p>
+  <p style="font-size:13px;color:#666;">Questions? Reply to this email or write to support@growscalex.com</p>
   <p>— growscaleX</p>
 </body>
 </html>`.trim();
@@ -228,7 +227,7 @@ export async function sendStorePurchaseEmail(
     subject: `Your package is ready — ${productTitle}`,
     text: textLines.join("\n"),
     html,
-    replyTo: serverEnv.contactInboxEmail,
+    replyTo: "support@growscalex.com",
     idempotencyKey: `store-purchase-email-${paymentId}`,
     attachments: attachment ? [attachment] : undefined,
   });
