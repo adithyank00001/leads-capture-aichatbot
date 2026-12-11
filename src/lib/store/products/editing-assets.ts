@@ -3,12 +3,12 @@ import type { StoreProductConfig } from "@/lib/store/product-content";
 /**
  * Isolated Editing Assets Bundle + 5 Video Editing Courses 2026 product page.
  * URL: /store/product/editing-assets
- * Kept unpublished (published: false) so it never appears on the homepage.
+ * Shown on the store homepage when published: true.
  */
 export const editingAssets: StoreProductConfig = {
   slug: "editing-assets",
   contentId: "editing-assets",
-  published: false,
+  published: true,
   catalogSubtitle:
     "50GB+ Assets · 1,00,000+ Files · 5 Complete Video Editing Courses · Instant Download",
   badge: undefined,
