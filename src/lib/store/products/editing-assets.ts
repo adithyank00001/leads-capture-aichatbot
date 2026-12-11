@@ -28,7 +28,7 @@ export const editingAssets: StoreProductConfig = {
     "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses + Graphics Design Bonus Bundle.",
   subtitle:
     "Everything you need to create cinematic videos, professional reels, YouTube edits and eye-catching content — without spending hours searching for assets or figuring everything out yourself.",
-  price: 1,
+  price: 197,
   compareAtPrice: 3499,
   currency: "INR",
   currencySymbol: "₹",
