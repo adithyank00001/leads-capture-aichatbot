@@ -25,7 +25,7 @@ export const editingAssets: StoreProductConfig = {
   eyebrow: "Digital Download · Instant Access",
   title: "All-In-One Video Editing Assets Bundle + Video Editing Course 2026",
   subtitleLead:
-    "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses + Graphics Design Bonus Bundle.",
+    "50GB+ Assets · 1,00,000+ Files · 5 Editing Courses + 10 Lakhs+ USA Clients Database & 8 More Bonuses (Worth ₹10,000+).",
   subtitle:
     "Everything you need to create cinematic videos, professional reels, YouTube edits and eye-catching content — without spending hours searching for assets or figuring everything out yourself.",
   price: 197,
@@ -40,11 +40,19 @@ export const editingAssets: StoreProductConfig = {
     "5 Complete Video Editing Courses",
     "Lifetime Access to Downloaded Resources",
     {
-      text: "Graphics Design Bonus Bundle Included Free",
+      text: "9 Free Bonuses Included (Worth ₹10,000+)",
       badge: "🎁 Bonus",
-      worth: "FREE BONUS",
+      worth: "WORTH ₹10,000+",
       points: [
-        "Graphics Design Bonus Bundle (YouTube Thumbnails, PSD Templates, Creator Fonts, Icons & Social Media Kits, etc.)",
+        "10 Lakhs+ USA potential clients database (contact details)",
+        "Graphics Design Bundle",
+        "1M Reels Bundle",
+        "Instagram Templates",
+        "Faceless Wealth Guide",
+        "Shopify Themes",
+        "T-Shirt Design",
+        "1000+ Mockup Template",
+        "300 CV Resume Templates",
       ],
     },
   ],
@@ -120,7 +128,18 @@ export const editingAssets: StoreProductConfig = {
     { label: "5 Software Learning Paths" },
     { label: "Lifetime Access" },
   ],
-  bonusIncluded: [],
+  bonusWorth: "Worth ₹10,000+",
+  bonusIncluded: [
+    { label: "10 Lakhs+ USA potential clients database (contact details)" },
+    { label: "Graphics Design Bundle" },
+    { label: "1M Reels Bundle" },
+    { label: "Instagram Templates" },
+    { label: "Faceless Wealth Guide" },
+    { label: "Shopify Themes" },
+    { label: "T-Shirt Design" },
+    { label: "1000+ Mockup Template" },
+    { label: "300 CV Resume Templates" },
+  ],
   reviews: [
     {
       name: "Siddharth Nair",
@@ -135,7 +154,7 @@ export const editingAssets: StoreProductConfig = {
       avatar:
         "https://res.cloudinary.com/ntv0bhpy/image/upload/v1796923039/97cd30a5-b835-4fff-93b3-4155eaeeb451.png",
       quote:
-        "Having the 5 editing courses alongside the 50GB+ asset library made learning color grading and sound design super clear.",
+        "Started reaching out to businesses from the free 10L+ USA clients database bonus and landed a video editing client within 3 days. Used the transitions, LUTs, and SFX from the bundle to edit their videos — super worth it.",
       rating: 5,
     },
     {
@@ -180,7 +199,7 @@ export const editingAssets: StoreProductConfig = {
     {
       question: "What exactly will I get?",
       answer:
-        "You will get a 50GB+ video editing assets bundle containing 1,00,000+ files, 5 video editing courses, plus a Graphics Design Bonus Bundle.",
+        "You will get a 50GB+ video editing assets bundle containing 1,00,000+ files and 5 video editing courses, plus 9 free bonuses worth ₹10,000+: 10 Lakhs+ USA potential clients database (contact details), Graphics Design Bundle, 1M Reels Bundle, Instagram Templates, Faceless Wealth Guide, Shopify Themes, T-Shirt Design, 1000+ Mockup Template, and 300 CV Resume Templates.",
     },
     {
       question: "Which editing software is supported?",

@@ -564,9 +564,24 @@ export function EditingAssetsProductHero({ product }: Props) {
                         ) : null}
                       </div>
                       <ul className="store-highlight-bonus-points">
-                        {points!.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
+                        {points!.map((point) => {
+                          const isFeaturedUsBonus =
+                            /10\s*lakhs?\+\s*usa/i.test(point);
+                          return (
+                            <li key={point}>
+                              {isFeaturedUsBonus ? (
+                                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-orange-300 bg-white/95 px-2 py-0.5 font-extrabold text-slate-950 shadow-2xs">
+                                  <span>{point}</span>
+                                  <span className="inline-flex items-center rounded-full bg-orange-600 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
+                                    Top Bonus
+                                  </span>
+                                </span>
+                              ) : (
+                                point
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   ) : (

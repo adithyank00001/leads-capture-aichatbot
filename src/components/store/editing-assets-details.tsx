@@ -26,7 +26,10 @@ import { ProductReviewFormLazy } from "@/components/store/product-review-form-la
 import { ProductStars } from "@/components/store/product-stars";
 import { StoreFinalCtaBuyButton } from "@/components/store/store-buy-cta-button";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
-import { SHOW_STORE_REVIEWS } from "@/lib/store/product-format";
+import {
+  SHOW_STORE_BONUSES,
+  SHOW_STORE_REVIEWS,
+} from "@/lib/store/product-format";
 import type { StoreProductContent } from "@/lib/store/product-content";
 
 type Props = {
@@ -231,7 +234,10 @@ const BUNDLE_TABLE_ROWS = [
   { item: "1,00,000+ Editing Files", access: "Included" },
   { item: "5 Video Editing Courses", access: "Included" },
   { item: "5 Software Learning Paths", access: "Included" },
-  { item: "Graphics Design Bonus Bundle", access: "Included" },
+  {
+    item: "9 Free Bonuses Worth ₹10,000+ (10L+ USA Clients DB, Graphics Bundle & More)",
+    access: "Included",
+  },
   { item: "Lifetime Access", access: "Included" },
 ] as const;
 
@@ -514,6 +520,80 @@ export function EditingAssetsDetails({ product }: Props) {
           </div>
         </div>
       </article>
+
+      {/* Exclusive Free Bonuses (Placed right after full core offer value stack) */}
+      {SHOW_STORE_BONUSES && product.bonusIncluded.length > 0 ? (
+        <div className="store-bonus-wrap !mt-0">
+          <p className="store-bonus-surprise">
+            Wait… we have a surprise for you.
+            <span className="store-bonus-surprise-emoji" aria-hidden="true">
+              😉👇
+            </span>
+          </p>
+          <div className="store-bonus">
+            <div className="store-bonus-heading">
+              <span className="store-bonus-emoji" aria-hidden="true">
+                🎁
+              </span>
+              <div className="store-bonus-heading-text">
+                <p className="store-bonus-title">
+                  Exclusive Free Bonuses
+                  {product.bonusWorth ? ` (${product.bonusWorth})` : ""}
+                </p>
+                <p className="store-bonus-urgency">(Only Available Today)</p>
+              </div>
+            </div>
+            <ul className="store-bonus-list">
+              {product.bonusIncluded.map((item) => {
+                const isFeaturedUsBonus = /10\s*lakhs?\+\s*usa/i.test(
+                  item.label,
+                );
+                const isMore =
+                  item.label.toLowerCase().includes("many more") ||
+                  item.label.toLowerCase().includes("& more");
+                return (
+                  <li
+                    key={item.label}
+                    className={
+                      isFeaturedUsBonus
+                        ? "rounded-xl border border-blue-400 bg-white px-3 py-2 shadow-xs ring-1 ring-blue-200/80"
+                        : isMore
+                          ? "store-bonus-more"
+                          : undefined
+                    }
+                  >
+                    <span className="store-bonus-item-emoji" aria-hidden="true">
+                      🔥
+                    </span>
+                    <span
+                      className={
+                        isFeaturedUsBonus
+                          ? "flex flex-wrap items-center gap-x-2 gap-y-1 !font-extrabold text-blue-950"
+                          : undefined
+                      }
+                    >
+                      <span>{item.label}</span>
+                      {isFeaturedUsBonus ? (
+                        <span className="inline-flex items-center rounded-full bg-blue-600 px-2 py-0.5 text-[11px] !font-extrabold uppercase tracking-wide text-white">
+                          ⭐ Top Bonus
+                        </span>
+                      ) : null}
+                      {typeof item.value === "number" ? (
+                        <>
+                          {" "}
+                          <span className="store-category-value">
+                            Value : Rs {item.value}
+                          </span>
+                        </>
+                      ) : null}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      ) : null}
 
       {/* Who Is This Bundle For? + Everything You Need Comparison Table */}
       <div className="grid gap-6 lg:grid-cols-2">
