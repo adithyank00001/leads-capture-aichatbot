@@ -362,7 +362,7 @@ export function EditingAssetsDetails({ product }: Props) {
         <EditingAssetsIncludedImages
           images={[
             {
-              src: "/store/editing-assets/whats-inside.jpg",
+              src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797152012/cab5586c-d8d7-4d59-92be-a66d9bda00f0.png",
               alt: "Visual overview of the 50GB+ Video Editing Assets Bundle: Transitions, LUTs, SFX, VFX Overlays, and Plugins",
             },
           ]}
@@ -452,7 +452,7 @@ export function EditingAssetsDetails({ product }: Props) {
           <EditingAssetsIncludedImages
             images={[
               {
-                src: "/store/editing-assets/courses-preview.jpg",
+                src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797152022/e824fcf7-f060-4771-9dc7-66f22f6a40d5.png",
                 alt: "Preview of the 5 Complete Video Editing Courses for desktop and mobile Reels editing",
               },
             ]}

@@ -59,15 +59,15 @@ export const editingAssets: StoreProductConfig = {
   socialProofTag: "🎬 100+ Creators Bought Yesterday",
   images: [
     {
-      src: "/store/editing-assets/hero-bundle.jpg",
+      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797152001/1b2300f5-e440-4767-8a61-561410c29fc4.png",
       alt: "All-In-One Video Editing Assets Bundle + 5 Video Editing Courses 2026 (50GB+ Assets, 1,00,000+ Files)",
     },
     {
-      src: "/store/editing-assets/whats-inside.jpg",
+      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797152012/cab5586c-d8d7-4d59-92be-a66d9bda00f0.png",
       alt: "What's inside the 50GB+ Video Editing Assets Bundle: Transitions, LUTs, SFX, VFX Overlays, and Plugins",
     },
     {
-      src: "/store/editing-assets/courses-preview.jpg",
+      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797152022/e824fcf7-f060-4771-9dc7-66f22f6a40d5.png",
       alt: "5 Complete Video Editing Courses for Premiere Pro, After Effects, DaVinci Resolve, CapCut, and Filmora",
     },
   ],
