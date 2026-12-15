@@ -2,16 +2,16 @@ import type { StoreProductConfig } from "@/lib/store/product-content";
 
 /**
  * 70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)
- * Secret preview URL: /store/product/car-owners-database
- * Kept UNPUBLISHED (published: false) so it does not appear on homepage or catalog.
+ * Public URL: /store/product/car-owners-database
+ * Shown on the store homepage when published: true.
  */
 export const carOwnersDatabase: StoreProductConfig = {
   slug: "car-owners-database",
   contentId: "car-owners-database",
-  published: false,
+  published: true,
 
   catalogSubtitle:
-    "70 Lakh+ Verified Indian Car Owners · Gujarat, Rajasthan & Uttarakhand · Instant download",
+    "70 Lakh+ Verified Indian Car Owners · Excel & CSV · Instant download",
   badge: undefined,
   topSelling: false,
 
@@ -23,7 +23,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   driveDownloadUrl:
     "https://drive.google.com/drive/folders/1ftcocEL3OIco7WHsFt5Kb0r1DxVWseRY?usp=sharing",
 
-  price: 1,
+  price: 397,
   compareAtPrice: 4997,
   currency: "INR",
   currencySymbol: "₹",
@@ -40,7 +40,6 @@ export const carOwnersDatabase: StoreProductConfig = {
   highlights: [
     "⚡ Instant digital download via Google Drive",
     "🚗 70 Lakh+ High Quality Verified Indian Car Owners",
-    "📍 States Covered: Gujarat, Rajasthan, Uttarakhand",
     "📋 Includes Name, Mobile, Car Brand/Model, City & State Details",
     "📊 Clean & Organized Excel Sheets (Filter by State & City)",
     "♾️ Lifetime access to all files (One-time payment, zero subscriptions)",
@@ -139,8 +138,6 @@ export const carOwnersDatabase: StoreProductConfig = {
     { label: "Fuel Type & Vehicle Category (Where Available)" },
     { label: "Pin Code / Location" },
     { label: "Email Address (Where Available)" },
-    { label: "States Included: Gujarat, Rajasthan, Uttarakhand" },
-    { label: "State-Wise Categorized Folders (All India)" },
   ],
 
   bonusWorth: "Worth ₹5000+",
@@ -181,7 +178,7 @@ export const carOwnersDatabase: StoreProductConfig = {
       avatar:
         "https://res.cloudinary.com/ntv0bhpy/image/upload/v1794934723/16707f0f-bfd0-474f-9ac8-5f4d12501a25.png",
       quote:
-        "Downloaded the Excel sheets via Google Drive right after checkout. The city-wise segregation makes it super easy to filter for our local used car dealership in Pune.",
+        "Got instant access right after checkout. Our used car dealership team started calling and messaging vehicle owners for trade-in and upgrade offers, and we already closed two deals this week.",
       rating: 5,
     },
     {
@@ -189,7 +186,7 @@ export const carOwnersDatabase: StoreProductConfig = {
       avatar:
         "https://res.cloudinary.com/ntv0bhpy/image/upload/v1795426880/67db0487-6fc0-4036-92b6-f3cfd7b89caf.png",
       quote:
-        "Clean data format, direct phone numbers, and instant delivery. Used it to create Custom Audiences for Meta ads for our ceramic coating studio. Click-through rates have been great.",
+        "Ready-to-use Excel files, direct phone numbers, and instant delivery. Used it to create Custom Audiences for Meta ads for our ceramic coating studio. Click-through rates have been great.",
       rating: 5,
     },
   ],
