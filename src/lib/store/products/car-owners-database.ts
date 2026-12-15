@@ -37,10 +37,6 @@ export const carOwnersDatabase: StoreProductConfig = {
   rating: 4.7,
   reviewCount: 500,
   socialProofTag: "🔥 100+ sold yesterday!",
-  highlightedStates: {
-    label: "States Included",
-    states: ["Gujarat", "Rajasthan", "Uttarakhand"],
-  },
   highlights: [
     "⚡ Instant digital download via Google Drive",
     "🚗 70 Lakh+ High Quality Verified Indian Car Owners",
