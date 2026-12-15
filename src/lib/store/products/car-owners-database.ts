@@ -11,7 +11,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   published: true,
 
   catalogSubtitle:
-    "70 Lakh+ Verified Indian Car Owners · Excel & CSV · Instant download",
+    "70 Lakh+ Verified Indian Car Owners · All States Covered · Instant download",
   badge: undefined,
   topSelling: false,
 
@@ -33,13 +33,13 @@ export const carOwnersDatabase: StoreProductConfig = {
   title: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
   subtitleLead: "",
   subtitle:
-    "Unlock 70 Lakh+ Verified Indian Car Owners to Scale Your Insurance, Dealership, or Auto Business Instantly.",
+    "Unlock 70 Lakh+ Verified Indian Car Owners across all states in India to Scale Your Insurance, Dealership, or Auto Business Instantly.",
   rating: 4.7,
   reviewCount: 500,
   socialProofTag: "🔥 100+ sold yesterday!",
   highlights: [
     "⚡ Instant digital download via Google Drive",
-    "🚗 70 Lakh+ High Quality Verified Indian Car Owners",
+    "🚗 70 Lakh+ High Quality Verified Indian Car Owners (All States Available)",
     "📋 Includes Name, Mobile, Car Brand/Model, City & State Details",
     "♾️ Lifetime access to all files (One-time payment, zero subscriptions)",
     {
@@ -137,6 +137,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     { label: "Fuel Type & Vehicle Category (Where Available)" },
     { label: "Pin Code / Location" },
     { label: "Email Address (Where Available)" },
+    { label: "All States & Union Territories Across India Available" },
   ],
 
   bonusWorth: "Worth ₹5000+",
