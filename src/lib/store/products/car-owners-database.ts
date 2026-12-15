@@ -41,7 +41,6 @@ export const carOwnersDatabase: StoreProductConfig = {
     "⚡ Instant digital download via Google Drive",
     "🚗 70 Lakh+ High Quality Verified Indian Car Owners",
     "📋 Includes Name, Mobile, Car Brand/Model, City & State Details",
-    "📊 Clean & Organized Excel Sheets (Filter by State & City)",
     "♾️ Lifetime access to all files (One-time payment, zero subscriptions)",
     {
       text: "Bonus WORTH ₹5000+ Included",
@@ -58,7 +57,7 @@ export const carOwnersDatabase: StoreProductConfig = {
 
   images: [
     {
-      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1795425766/fbf80868-5878-4891-8d37-90445f35eaa7.png",
+      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797360354/14175e33-215c-474d-b4ae-41f9911516c3.png",
       alt: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
     },
   ],

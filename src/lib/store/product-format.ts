@@ -48,7 +48,7 @@ export const SHOW_STORE_GST_INCLUDED: boolean = true;
 /**
  * Toggle to show or hide the "About this product" section on product pages.
  */
-export const SHOW_STORE_ABOUT_SECTION: boolean = false;
+export const SHOW_STORE_ABOUT_SECTION: boolean = true;
 
 export function formatMoney(amount: number, symbol: string) {
   const whole = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
