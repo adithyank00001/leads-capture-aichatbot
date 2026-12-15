@@ -177,7 +177,7 @@ export const carOwnersDatabase: StoreProductConfig = {
       avatar:
         "https://res.cloudinary.com/ntv0bhpy/image/upload/v1794934723/16707f0f-bfd0-474f-9ac8-5f4d12501a25.png",
       quote:
-        "Got instant access right after checkout. Our used car dealership team started calling and messaging vehicle owners for trade-in and upgrade offers, and we already closed two deals this week.",
+        "Downloaded the Excel sheets via Google Drive right after checkout. The city-wise segregation makes it super easy to filter for our local used car dealership in Pune.",
       rating: 5,
     },
     {
