@@ -8,7 +8,7 @@ import type { StoreProductConfig } from "@/lib/store/product-content";
 export const carOwnersDatabase: StoreProductConfig = {
   slug: "car-owners-database",
   contentId: "car-owners-database",
-  published: true,
+  published: false,
 
   catalogSubtitle:
     "70 Lakh+ Verified Indian Car Owners · Gujarat, Rajasthan & Uttarakhand · Instant download",
@@ -23,7 +23,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   driveDownloadUrl:
     "https://drive.google.com/drive/folders/1ftcocEL3OIco7WHsFt5Kb0r1DxVWseRY?usp=sharing",
 
-  price: 397,
+  price: 1,
   compareAtPrice: 4997,
   currency: "INR",
   currencySymbol: "₹",
