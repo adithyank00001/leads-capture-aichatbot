@@ -1,7 +1,7 @@
 import type { StoreProductConfig } from "@/lib/store/product-content";
 
 /**
- * 70 Lakhs+ All India Car Owners Database (LATEST 2026 DATA)
+ * 70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)
  * Secret preview URL: /store/product/car-owners-database
  * Kept UNPUBLISHED (published: false) so it does not appear on homepage or catalog.
  */
@@ -30,7 +30,7 @@ export const carOwnersDatabase: StoreProductConfig = {
 
   brandName: "Growscale Store",
   eyebrow: "Digital download · Instant access",
-  title: "70 Lakhs+ All India Car Owners Database (LATEST 2026 DATA)",
+  title: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
   subtitleLead: "",
   subtitle:
     "Unlock 70 Lakh+ Verified Indian Car Owners to Scale Your Insurance, Dealership, or Auto Business Instantly.",
@@ -64,7 +64,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   images: [
     {
       src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1795425766/fbf80868-5878-4891-8d37-90445f35eaa7.png",
-      alt: "70 Lakhs+ All India Car Owners Database (LATEST 2026 DATA)",
+      alt: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
     },
   ],
 
@@ -92,7 +92,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     "Stop wasting marketing budget on unverified leads. Get direct access to 70 Lakh+ verified car owners across India.",
   description: [
     "Looking to scale your automotive dealership, insurance renewal desk, car servicing network, detailing studio, or vehicle accessories business? Reaching verified vehicle owners is the fastest path to high-margin sales.",
-    "This 2026 database gives you structured, filterable Excel and CSV files with 70 Lakh+ verified car owners categorized state-by-state and city-by-city across India. Equip your outbound calling, WhatsApp campaigns, and digital ad audiences with high-intent automotive data.",
+    "This 2027 database gives you structured, filterable Excel and CSV files with 70 Lakh+ verified car owners categorized state-by-state and city-by-city across India. Equip your outbound calling, WhatsApp campaigns, and digital ad audiences with high-intent automotive data.",
   ],
 
   useCasesHeadline: "Who Is This Car Owners Database Built For?",
@@ -131,7 +131,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     },
   ],
 
-  includedHeadline: "The Complete 2026 All India Car Owners Database (70 Lakh+ Records)",
+  includedHeadline: "The Complete 2027 All India Car Owners Database (70 Lakh+ Records)",
   includedNote:
     "Neatly organized in universal Excel and CSV formats with state-wise and city-wise folders. Every single record includes vital data points:",
   included: [

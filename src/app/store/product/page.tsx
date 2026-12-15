@@ -20,7 +20,7 @@ export function generateMetadata(): Metadata {
 
   return {
     title: {
-      absolute: "110Cr+ PAN India Leads Database 2026 | growscaleX",
+      absolute: "110Cr+ PAN India Leads Database 2027 | growscaleX",
     },
     description:
       "Unlock 110 Crore+ verified Indian contacts across 200+ categories. Instant Google Drive download plus USA leads bonus. Secure checkout from ₹397.",
@@ -33,7 +33,7 @@ export function generateMetadata(): Metadata {
       },
     },
     openGraph: {
-      title: "110Cr+ PAN India Leads Database 2026 | growscaleX",
+      title: "110Cr+ PAN India Leads Database 2027 | growscaleX",
       description:
         "110 Crore+ verified Indian contacts across 200+ categories. Instant download + USA leads bonus.",
       type: "website",
@@ -43,7 +43,7 @@ export function generateMetadata(): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: "110Cr+ PAN India Leads Database 2026 | growscaleX",
+      title: "110Cr+ PAN India Leads Database 2027 | growscaleX",
       description:
         "110 Crore+ verified Indian contacts. Instant download + USA leads bonus. From ₹397.",
       images: storeProduct.images[0] ? [storeProduct.images[0].src] : undefined,

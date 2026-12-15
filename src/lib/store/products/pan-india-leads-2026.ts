@@ -21,7 +21,7 @@ export const panIndiaLeads2026: StoreProductConfig = {
   driveDownloadUrl: null,
 
   brandName: "Verified Seller",
-  title: "110Cr+ All India Latest Leads (PAN INDIA DATABASE) 2026",
+  title: "110Cr+ All India Latest Leads (PAN INDIA DATABASE) 2027",
   subtitle:
     "Unlock 110 Crore+ Verified Indian Contacts with 200+ categories to Scale Your Sales & Marketing Instantly.",
   price: 397,
@@ -80,7 +80,7 @@ export const panIndiaLeads2026: StoreProductConfig = {
     },
   ],
   description: [
-    "Stop struggling to find your next clients. This PAN India 2026 Database gives you instant access to over 110 Crore verified contacts across India, providing the ultimate fuel for unlimited lead generation.",
+    "Stop struggling to find your next clients. This PAN India 2027 Database gives you instant access to over 110 Crore verified contacts across India, providing the ultimate fuel for unlimited lead generation.",
     "This high-quality data is categorized and structured so you can immediately reach your ideal customers. It is the perfect foundational asset to grow your business using:",
   ],
   useCases: [
@@ -105,7 +105,7 @@ export const panIndiaLeads2026: StoreProductConfig = {
         "Conduct deep market research by sending out surveys to a massive audience.",
     },
   ],
-  includedHeadline: "The Complete 2026 PAN India Database (110 Crore+ Records)",
+  includedHeadline: "The Complete 2027 PAN India Database (110 Crore+ Records)",
   includedNote:
     "Every contact includes Category, Name, Email, Phone, WhatsApp, Location, and other essential details. The database is comprehensively segmented into the following high-value categories:",
   included: [
