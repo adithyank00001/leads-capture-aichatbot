@@ -1,7 +1,7 @@
 import type { StoreProductConfig } from "@/lib/store/product-content";
 
 /**
- * 70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)
+ * 70 Lakhs+ All India Car Owners Database (2027 EDITION)
  * Public URL: /store/product/car-owners-database
  * Shown on the store homepage when published: true.
  */
@@ -30,7 +30,7 @@ export const carOwnersDatabase: StoreProductConfig = {
 
   brandName: "Growscale Store",
   eyebrow: "Digital download · Instant access",
-  title: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
+  title: "70 Lakhs+ All India Car Owners Database (2027 EDITION)",
   subtitleLead: "",
   subtitle:
     "Unlock 70 Lakh+ Verified Indian Car Owners across all states in India to Scale Your Insurance, Dealership, or Auto Business Instantly.",
@@ -58,7 +58,7 @@ export const carOwnersDatabase: StoreProductConfig = {
   images: [
     {
       src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797360354/14175e33-215c-474d-b4ae-41f9911516c3.png",
-      alt: "70 Lakhs+ All India Car Owners Database (LATEST 2027 DATA)",
+      alt: "70 Lakhs+ All India Car Owners Database (2027 EDITION)",
     },
   ],
 
