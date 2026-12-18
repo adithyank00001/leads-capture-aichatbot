@@ -57,7 +57,7 @@ export const carOwnersDatabase: StoreProductConfig = {
 
   images: [
     {
-      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797360354/14175e33-215c-474d-b4ae-41f9911516c3.png",
+      src: "https://res.cloudinary.com/ntv0bhpy/image/upload/v1797602348/9a4a349d-8a95-4615-a375-cad4749e36d4.png",
       alt: "70 Lakhs+ All India Car Owners Database (2027 EDITION)",
     },
   ],
