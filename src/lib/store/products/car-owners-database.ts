@@ -206,7 +206,7 @@ export const carOwnersDatabase: StoreProductConfig = {
     {
       question: "What format is the data provided in?",
       answer:
-        "The database is provided in universal Microsoft Excel (.xlsx) and CSV formats, organized neatly into state-wise and city-wise folders.",
+        "The database is provided in universal Microsoft Excel (.xlsx) and CSV formats, organized across Indian states and UTs (record volume varies by state and city).",
     },
     {
       question: "Is this a one-time payment or a subscription?",
