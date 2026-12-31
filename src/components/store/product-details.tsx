@@ -8,9 +8,11 @@ import { ProductStars } from "@/components/store/product-stars";
 import { StoreFinalCtaBuyButton } from "@/components/store/store-buy-cta-button";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
 import {
+  DEFAULT_STORE_ACCESS_FAQ,
   SHOW_STORE_ABOUT_SECTION,
   SHOW_STORE_BONUSES,
   SHOW_STORE_REVIEWS,
+  appendStoreFaqIfMissing,
 } from "@/lib/store/product-format";
 import type { StoreProductContent } from "@/lib/store/product-content";
 
@@ -34,13 +36,10 @@ export function ProductDetails({
 }) {
   const isDatabaseProduct =
     !product.slug || !NON_DATABASE_PRODUCT_SLUGS.has(product.slug);
-  const faqs = product.faqs.some(
-    (faq) =>
-      faq.question.trim().toLowerCase() ===
-      DEFAULT_SUPPORT_FAQ.question.toLowerCase(),
-  )
-    ? product.faqs
-    : [...product.faqs, DEFAULT_SUPPORT_FAQ];
+  const faqs = appendStoreFaqIfMissing(
+    appendStoreFaqIfMissing(product.faqs, DEFAULT_SUPPORT_FAQ),
+    DEFAULT_STORE_ACCESS_FAQ,
+  );
 
   return (
     <section className="store-details" aria-label="Product details">

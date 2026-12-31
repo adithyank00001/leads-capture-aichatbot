@@ -50,6 +50,30 @@ export const SHOW_STORE_GST_INCLUDED: boolean = true;
  */
 export const SHOW_STORE_ABOUT_SECTION: boolean = true;
 
+export type StoreFaqItem = {
+  question: string;
+  answer: string;
+};
+
+/** Default delivery FAQ appended at the end of every store product page. */
+export const DEFAULT_STORE_ACCESS_FAQ: StoreFaqItem = {
+  question: "How do I get access after payment?",
+  answer:
+    "Access will be sent to your email ID, and you can also access and download it directly from the success page right after payment is completed.",
+};
+
+/** Appends a default FAQ item at the end unless a matching question already exists. */
+export function appendStoreFaqIfMissing(
+  faqs: readonly StoreFaqItem[],
+  item: StoreFaqItem,
+): StoreFaqItem[] {
+  const target = item.question.trim().toLowerCase();
+  if (faqs.some((faq) => faq.question.trim().toLowerCase() === target)) {
+    return [...faqs];
+  }
+  return [...faqs, item];
+}
+
 export function formatMoney(amount: number, symbol: string) {
   const whole = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
   const [intPart, decPart] = whole.split(".");

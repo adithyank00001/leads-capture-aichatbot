@@ -27,8 +27,10 @@ import { ProductStars } from "@/components/store/product-stars";
 import { StoreFinalCtaBuyButton } from "@/components/store/store-buy-cta-button";
 import { cloudinaryDeliveryUrl } from "@/lib/store/cloudinary";
 import {
+  DEFAULT_STORE_ACCESS_FAQ,
   SHOW_STORE_BONUSES,
   SHOW_STORE_REVIEWS,
+  appendStoreFaqIfMissing,
 } from "@/lib/store/product-format";
 import type { StoreProductContent } from "@/lib/store/product-content";
 
@@ -246,6 +248,7 @@ const BUNDLE_TABLE_ROWS = [
  * Keeps shared ProductDetails / ProductHero / store.css untouched.
  */
 export function EditingAssetsDetails({ product }: Props) {
+  const faqs = appendStoreFaqIfMissing(product.faqs, DEFAULT_STORE_ACCESS_FAQ);
   return (
     <section className="store-details" aria-label="Bundle details">
       {/* Visual Key Highlights Banner */}
@@ -709,7 +712,7 @@ export function EditingAssetsDetails({ product }: Props) {
         <div className="store-faq">
           <h2>Frequently Asked Questions</h2>
           <div className="divide-y divide-[var(--store-line)]">
-            {product.faqs.map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-[var(--store-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.question}
